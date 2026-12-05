@@ -1,0 +1,4 @@
+{
+  "$comment": "Compatibility aliases for generated model types that a future spec update renames or removes. tools/codegen emits each entry ({alias, target, since, note}) as a #[deprecated] type alias in src/models/generated/openapi.rs; generation fails if an alias collides with a generated type or its target is no longer generated.",
+  "aliases": []
+}

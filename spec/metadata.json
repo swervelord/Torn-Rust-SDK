@@ -1,0 +1,8 @@
+{
+    "source_url": "https://www.torn.com/swagger/openapi.json",
+    "current_version": "6.22.0",
+    "current_file": "spec/torn-openapi-current.json",
+    "sha256": "2EA8C25177D8F01091B4B802F83A5C086D4334C485865044409B830300B95F26",
+    "fetched_at_utc": "2026-11-30T04:26:34.066Z",
+    "user_agent": "torn-rust-sdk-spec-sync/1.0"
+}

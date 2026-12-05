@@ -1,0 +1,63 @@
+{
+  "reports": [
+    {
+      "type": "stockanalysis",
+      "target_id": null,
+      "reporter_id": 1001,
+      "faction_id": 2001,
+      "timestamp": 1794230000,
+      "report": {
+        "items": [
+          {
+            "country": "Mexico",
+            "item": {
+              "id": 258,
+              "name": "Jaguar Plushie",
+              "stock": 0,
+              "price": 10000,
+              "value": 36500,
+              "due": null
+            },
+            "trip_duration": 1560,
+            "hourly_profit": 1015384,
+            "restock_timestamp": 1794231200
+          },
+          {
+            "country": "South Africa",
+            "item": {
+              "id": 206,
+              "name": "Xanax",
+              "stock": 412,
+              "price": 750000,
+              "value": 822000,
+              "due": null
+            },
+            "trip_duration": 11460,
+            "hourly_profit": 556544,
+            "restock_timestamp": null
+          },
+          {
+            "country": "Japan",
+            "item": {
+              "id": 277,
+              "name": "Cherry Blossom",
+              "price": 500,
+              "value": 4500,
+              "due": 1794233000,
+              "stock": 12
+            },
+            "trip_duration": 9480,
+            "hourly_profit": 440000,
+            "restock_timestamp": null
+          }
+        ]
+      }
+    }
+  ],
+  "_metadata": {
+    "links": {
+      "prev": null,
+      "next": null
+    }
+  }
+}

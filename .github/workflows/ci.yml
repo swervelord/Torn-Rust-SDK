@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Check pinned spec and generated sources
+        run: |
+          cargo run --locked -p torn-sdk-codegen -- generate --check
+      - name: Format
+        run: cargo fmt --all --check
+
+  quality:
+    # Linux, Windows and macOS so line-ending and path issues are caught.
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        toolchain: [stable, "1.85.0"]
+        exclude:
+          - os: macos-latest
+            toolchain: "1.85.0"
+    steps:
+      - uses: actions/checkout@v4
+      # `@master` honors the `toolchain` input; `@stable` would ignore it and never test the MSRV.
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - name: Generated sources are current (drift check)
+        if: matrix.toolchain == 'stable'
+        run: cargo run --locked -p torn-sdk-codegen -- generate --check
+      - name: Tests (includes the shared conformance suite)
+        run: cargo test --workspace --all-targets --all-features --locked
+      - name: Doc tests
+        run: cargo test --doc --locked
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build docs
+        env:
+          RUSTDOCFLAGS: -D rustdoc::broken_intra_doc_links -D rustdoc::bare_urls
+        run: cargo doc --no-deps --all-features
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Cargo publish dry run
+        run: cargo publish --dry-run --locked
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install cargo-audit
+        run: cargo install --locked cargo-audit
+      - name: Install cargo-deny
+        run: cargo install --locked cargo-deny
+      - name: Cargo audit
+        run: cargo audit
+      - name: Cargo deny
+        run: cargo deny check

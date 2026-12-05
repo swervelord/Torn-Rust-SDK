@@ -1,0 +1,34 @@
+{
+  "travelinventory": {
+    "capacity": {
+      "base": 28,
+      "special": 0
+    },
+    "inventory": [
+      {
+        "id": 732365689,
+        "item": {
+          "id": 177,
+          "uid": 18545986362,
+          "name": "Cobra Derringer",
+          "type": "Secondary",
+          "is_equipped": true,
+          "is_faction_owned": false,
+          "is_permanent": true
+        }
+      },
+      {
+        "id": 742823284,
+        "item": {
+          "id": 738,
+          "uid": null,
+          "name": "Blood Bag : O+",
+          "type": "Medical",
+          "is_equipped": false,
+          "is_faction_owned": false,
+          "is_permanent": true
+        }
+      }
+    ]
+  }
+}

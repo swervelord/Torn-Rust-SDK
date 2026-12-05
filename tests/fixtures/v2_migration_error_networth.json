@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": 22,
+    "error": "This selection is only available in API v1"
+  }
+}
