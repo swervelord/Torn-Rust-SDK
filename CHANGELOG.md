@@ -22,6 +22,8 @@ All notable changes to this project are documented here. The project follows
   them as missing.
 - `torn/stats` communication accepts the January 1, 2027 shape without `mails_friends`,
   `mails_coworkers` and `mails_spouses` in tolerant mode; those fields become `Option`.
+- Security: `serde_json` 1.0.157 in `Cargo.lock` fixes RUSTSEC-2026-0649, RUSTSEC-2026-0650 and
+  RUSTSEC-2026-0659, which affect parsing untrusted JSON.
 - Compatibility notes: code that builds `TransportRequest` with a struct literal must add `headers`, and code
   reading the three `mails_*` fields must handle `Option`.
 
