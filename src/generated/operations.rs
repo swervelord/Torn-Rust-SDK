@@ -2,9 +2,9 @@
 use crate::access::{AccessLevel, OperationInfo};
 
 /// Pinned Torn OpenAPI version.
-pub const SPEC_VERSION: &str = "6.22.0";
+pub const SPEC_VERSION: &str = "6.24.1";
 /// SHA-256 of the pinned canonical OpenAPI document.
-pub const SPEC_SHA256: &str = "2EA8C25177D8F01091B4B802F83A5C086D4334C485865044409B830300B95F26";
+pub const SPEC_SHA256: &str = "201DBDA2EAD16B1007DF5DEDA4297DD7ED007CD91FB4E02C9C9F138B032487D3";
 
 /// Every pinned operation, sorted by path.
 pub const OPERATIONS: &[OperationInfo] = &[
@@ -655,6 +655,15 @@ pub const OPERATIONS: &[OperationInfo] = &[
         list_field: None,
         upstream_cache_ttl_secs: None,
         stability: "Stable",
+    },
+    OperationInfo {
+        operation_id: "searchForumPosts",
+        path: "/forum/search",
+        access: AccessLevel::Public,
+        paginated: true,
+        list_field: Some("search"),
+        upstream_cache_ttl_secs: None,
+        stability: "Unstable",
     },
     OperationInfo {
         operation_id: "getForumAllThreads",

@@ -175,7 +175,7 @@ mod tests {
 
     #[test]
     fn every_operation_has_an_access_level() {
-        assert_eq!(operations().len(), 249);
+        assert_eq!(operations().len(), 250);
         assert_eq!(
             operation("getMyTravelInventory").map(|op| op.access),
             Some(AccessLevel::Limited)

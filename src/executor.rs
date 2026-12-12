@@ -69,6 +69,11 @@ pub struct ExecutorConfig {
     pub timeout: Duration,
     /// User-Agent value passed to the HTTP client.
     pub user_agent: String,
+    /// Opt in to Torn's v2 HTTP status codes: sends `X-Http-Status-Codes: true` on v2 requests
+    /// (never v1), so Torn answers errors with their real status instead of 200. The JSON error
+    /// envelope is decoded into [`ExecutorError::Api`] either way. Torn announced this becomes the
+    /// v2 default on June 1, 2027. Default `false`.
+    pub http_status_codes: bool,
     /// Maximum sends of one request on the same key for backoff retries.
     /// Default from `error-codes.json` (4).
     pub max_attempts: u32,
@@ -106,6 +111,7 @@ impl Default for ExecutorConfig {
             base_url_v1: "https://api.torn.com".to_string(),
             timeout: Duration::from_secs(30),
             user_agent: format!("torn-sdk-rust/{}", env!("CARGO_PKG_VERSION")),
+            http_status_codes: false,
             max_attempts: errors::DEFAULT_MAX_ATTEMPTS,
             network_retry_backoff: Duration::from_millis(errors::DEFAULT_BASE_DELAY_MS),
             max_retry_delay: Duration::from_millis(errors::DEFAULT_MAX_DELAY_MS),
@@ -141,6 +147,7 @@ impl fmt::Debug for ExecutorConfig {
             .field("base_url_v1", &self.base_url_v1)
             .field("timeout", &self.timeout)
             .field("user_agent", &self.user_agent)
+            .field("http_status_codes", &self.http_status_codes)
             .field("max_attempts", &self.max_attempts)
             .field("network_retry_backoff", &self.network_retry_backoff)
             .field("max_retry_delay", &self.max_retry_delay)
@@ -1262,6 +1269,11 @@ impl<T: HttpTransport> RequestExecutor<T> {
                 api_version: target.api_version,
                 api_key: key.clone(),
                 timeout: options.request_timeout,
+                headers: if self.config.http_status_codes && target.api_version == ApiVersion::V2 {
+                    BTreeMap::from([("X-Http-Status-Codes".to_string(), "true".to_string())])
+                } else {
+                    BTreeMap::new()
+                },
             };
             let mut event = RequestEvent {
                 operation: operation.clone(),

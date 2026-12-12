@@ -87,6 +87,7 @@ fn transport_records_and_reports_redact_keys() {
         api_version: ApiVersion::V2,
         api_key: SECRET.to_string(),
         timeout: Some(Duration::from_secs(1)),
+        headers: Default::default(),
     };
     assert_secret_free("TransportRequest", &request);
 
@@ -172,6 +173,7 @@ fn caller_query_maps_redact_a_key_entry() {
         api_version: ApiVersion::V2,
         api_key: SECRET.to_string(),
         timeout: None,
+        headers: Default::default(),
     };
     assert_secret_free("TransportRequest.query", &request);
     let plan = PlanRequest::new("user", vec!["basic"]).with_filter("key", SECRET);

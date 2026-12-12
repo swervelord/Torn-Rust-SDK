@@ -79,6 +79,9 @@ fn field_name(s: &str) -> String {
 #[derive(Debug, Clone, PartialEq)]
 pub struct SpecOverride {
     pub schema: String,
+    /// Dot-separated path of inline object properties (arrays descend into their items) under
+    /// `schema` that holds `property`; resolved to the generated inline struct name.
+    pub within: Option<String>,
     pub property: String,
     /// `optional`, `nullable`, `optional_nullable`, `wire_name` or `type`.
     pub change: String,
@@ -99,6 +102,44 @@ impl SpecOverride {
             field_name(&self.property).trim_start_matches("r#")
         )
     }
+}
+
+/// Rewrites `within` overrides to the generated name of the inline struct they target:
+/// `{schema}{Pascal(step)}` per property step, plus `Item` when the step is an array.
+fn resolve_within(
+    spec: &Value,
+    overrides: &[SpecOverride],
+) -> Result<Vec<SpecOverride>, Box<dyn std::error::Error>> {
+    overrides
+        .iter()
+        .map(|o| {
+            let Some(within) = &o.within else {
+                return Ok(o.clone());
+            };
+            let mut node = &spec["components"]["schemas"][&o.schema];
+            let mut name = o.schema.clone();
+            for step in within.split('.') {
+                node = &node["properties"][step];
+                name = format!("{name}{}", pascal(step));
+                if node["type"] == "array" {
+                    node = &node["items"];
+                    name.push_str("Item");
+                }
+                if !node.is_object() || node.get("$ref").is_some() {
+                    return Err(format!(
+                        "spec override {}.{within} is not an inline object path",
+                        o.schema
+                    )
+                    .into());
+                }
+            }
+            Ok(SpecOverride {
+                schema: name,
+                within: None,
+                ..o.clone()
+            })
+        })
+        .collect()
 }
 
 /// Parses `spec/shared/spec-overrides.json`.
@@ -135,6 +176,7 @@ pub fn parse_overrides(document: &Value) -> Result<Vec<SpecOverride>, Box<dyn st
         }
         result.push(SpecOverride {
             schema: field("schema")?,
+            within: entry["within"].as_str().map(str::to_owned),
             property: field("property")?,
             change,
             wire_name,
@@ -603,7 +645,7 @@ pub fn generate(
         schemas: &spec["components"]["schemas"],
         pending: object(&spec["components"]["schemas"]),
         definitions: BTreeMap::new(),
-        overrides: overrides.to_vec(),
+        overrides: resolve_within(spec, overrides)?,
         applied_overrides: BTreeSet::new(),
         relaxed_functions: BTreeMap::new(),
         alias_accessors: BTreeMap::new(),
@@ -625,7 +667,7 @@ pub fn generate(
             generator.definitions.insert(name, definition);
         }
     }
-    for spec_override in overrides {
+    for spec_override in &generator.overrides.clone() {
         if !generator.applied_overrides.contains(&spec_override.key()) {
             return Err(format!(
                 "spec override {} does not match any schema property; drop or fix it",

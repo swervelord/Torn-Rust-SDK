@@ -31,6 +31,8 @@ pub const ENV_MAX_IN_FLIGHT: &str = "TORN_MAX_IN_FLIGHT";
 /// Environment variable selecting the client-wide decode mode: `tolerant` (default) or
 /// `strict`.
 pub const ENV_VALIDATION: &str = "TORN_VALIDATION";
+/// `true` opts in to Torn's v2 HTTP status codes ([`crate::ExecutorConfig::http_status_codes`]).
+pub const ENV_HTTP_STATUS_CODES: &str = "TORN_HTTP_STATUS_CODES";
 /// Environment variable enabling the in-memory response cache with this fallback TTL in
 /// seconds; upstream cache durations still apply where the spec documents them.
 pub const ENV_CACHE_TTL_SECS: &str = "TORN_CACHE_TTL_SECS";
@@ -167,6 +169,20 @@ where
                     var_name: ENV_VALIDATION,
                     value: other.to_string(),
                     reason: "expected 'tolerant' or 'strict'".to_string(),
+                });
+            }
+        };
+    }
+
+    if let Some(value) = lookup(ENV_HTTP_STATUS_CODES).filter(|v| !v.trim().is_empty()) {
+        config.http_status_codes = match value.trim().to_ascii_lowercase().as_str() {
+            "1" | "true" | "yes" | "on" => true,
+            "0" | "false" | "no" | "off" => false,
+            other => {
+                return Err(EnvConfigError::InvalidEnvValue {
+                    var_name: ENV_HTTP_STATUS_CODES,
+                    value: other.to_string(),
+                    reason: "expected 'true' or 'false'".to_string(),
                 });
             }
         };

@@ -1,7 +1,7 @@
 {
     "spec": {
         "title": "Torn API",
-        "version": "6.22.0",
+        "version": "6.24.1",
         "openapi": "3.1.0",
         "source_file": "spec/torn-openapi-current.json"
     },
@@ -2128,6 +2128,20 @@
                     }
                 },
                 {
+                    "name": "sortby",
+                    "in": "query",
+                    "required": false,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "created_at",
+                            "executed_at",
+                            "ready_at",
+                            "expired_at"
+                        ]
+                    }
+                },
+                {
                     "name": "stat",
                     "in": "query",
                     "required": false,
@@ -2279,6 +2293,20 @@
                     }
                 },
                 {
+                    "name": "sortby",
+                    "in": "query",
+                    "required": false,
+                    "schema": {
+                        "type": "string",
+                        "enum": [
+                            "created_at",
+                            "executed_at",
+                            "ready_at",
+                            "expired_at"
+                        ]
+                    }
+                },
+                {
                     "name": "stat",
                     "in": "query",
                     "required": false,
@@ -2402,6 +2430,7 @@
                         "key",
                         "limit",
                         "sort",
+                        "sortby",
                         "timestamp",
                         "to"
                     ],
@@ -2494,6 +2523,7 @@
                         "key",
                         "limit",
                         "sort",
+                        "sortby",
                         "timestamp",
                         "to"
                     ],
@@ -2957,6 +2987,8 @@
                         "crime.rewards.items[]",
                         "crime.rewards.items[].id",
                         "crime.rewards.items[].quantity",
+                        "crime.rewards.items[].uids",
+                        "crime.rewards.items[].uids[]",
                         "crime.rewards.money",
                         "crime.rewards.payout",
                         "crime.rewards.payout.paid_at",
@@ -3042,6 +3074,7 @@
                         "limit",
                         "offset",
                         "sort",
+                        "sortby",
                         "timestamp",
                         "to"
                     ],
@@ -3095,6 +3128,8 @@
                         "crimes[].rewards.items[]",
                         "crimes[].rewards.items[].id",
                         "crimes[].rewards.items[].quantity",
+                        "crimes[].rewards.items[].uids",
+                        "crimes[].rewards.items[].uids[]",
                         "crimes[].rewards.money",
                         "crimes[].rewards.payout",
                         "crimes[].rewards.payout.paid_at",
@@ -4115,6 +4150,7 @@
                         "key",
                         "limit",
                         "sort",
+                        "sortby",
                         "striptags",
                         "timestamp",
                         "to"
@@ -4182,6 +4218,7 @@
                         "key",
                         "limit",
                         "sort",
+                        "sortby",
                         "striptags",
                         "timestamp",
                         "to"
@@ -5287,6 +5324,19 @@
                             }
                         },
                         {
+                            "name": "sortby",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "timestamp",
+                                "enum": [
+                                    "timestamp",
+                                    "id"
+                                ]
+                            }
+                        },
+                        {
                             "name": "timestamp",
                             "in": "query",
                             "required": false,
@@ -5451,6 +5501,19 @@
                                 "enum": [
                                     "DESC",
                                     "ASC"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "sortby",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "timestamp",
+                                "enum": [
+                                    "timestamp",
+                                    "id"
                                 ]
                             }
                         },
@@ -6211,6 +6274,20 @@
                             }
                         },
                         {
+                            "name": "sortby",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "enum": [
+                                    "created_at",
+                                    "executed_at",
+                                    "ready_at",
+                                    "expired_at"
+                                ]
+                            }
+                        },
+                        {
                             "name": "timestamp",
                             "in": "query",
                             "required": false,
@@ -6288,6 +6365,8 @@
                         "crimes[].rewards.items[]",
                         "crimes[].rewards.items[].id",
                         "crimes[].rewards.items[].quantity",
+                        "crimes[].rewards.items[].uids",
+                        "crimes[].rewards.items[].uids[]",
                         "crimes[].rewards.money",
                         "crimes[].rewards.payout",
                         "crimes[].rewards.payout.paid_at",
@@ -7608,6 +7687,19 @@
                             }
                         },
                         {
+                            "name": "sortby",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "timestamp",
+                                "enum": [
+                                    "timestamp",
+                                    "id"
+                                ]
+                            }
+                        },
+                        {
                             "name": "striptags",
                             "in": "query",
                             "required": false,
@@ -7759,6 +7851,19 @@
                                 "enum": [
                                     "DESC",
                                     "ASC"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "sortby",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "timestamp",
+                                "enum": [
+                                    "timestamp",
+                                    "id"
                                 ]
                             }
                         },
@@ -9552,6 +9657,8 @@
                         "crime.rewards.items[]",
                         "crime.rewards.items[].id",
                         "crime.rewards.items[].quantity",
+                        "crime.rewards.items[].uids",
+                        "crime.rewards.items[].uids[]",
                         "crime.rewards.money",
                         "crime.rewards.payout",
                         "crime.rewards.payout.paid_at",
@@ -11081,7 +11188,7 @@
             "selection_schema": "ForumSelectionName",
             "selection_schema_ref": "#/components/schemas/ForumSelectionName",
             "selections_accept_unknown_strings": true,
-            "selection_count": 6,
+            "selection_count": 7,
             "generic_supports_legacy": false,
             "generic_parameters": [
                 {
@@ -11419,6 +11526,77 @@
                     "requires_direct_endpoint_only": false
                 },
                 {
+                    "name": "search",
+                    "in_selection_enum": true,
+                    "standalone_only": true,
+                    "fallback_to_v1": false,
+                    "unavailable_in_v2": false,
+                    "endpoints": [
+                        "/forum/search"
+                    ],
+                    "query_parameters": [
+                        "cat",
+                        "comment",
+                        "cursor",
+                        "filters",
+                        "key",
+                        "name",
+                        "striptags",
+                        "target",
+                        "timestamp"
+                    ],
+                    "required_path_parameters": [],
+                    "response_schema_refs": [
+                        "#/components/schemas/ForumId",
+                        "#/components/schemas/ForumPost",
+                        "#/components/schemas/ForumPostId",
+                        "#/components/schemas/ForumSearchPost",
+                        "#/components/schemas/ForumSearchResponse",
+                        "#/components/schemas/ForumThreadAuthor",
+                        "#/components/schemas/ForumThreadId",
+                        "#/components/schemas/RequestLinks",
+                        "#/components/schemas/RequestMetadataWithLinksAndTotal",
+                        "#/components/schemas/UserId"
+                    ],
+                    "response_top_level_fields": [
+                        "_metadata",
+                        "search"
+                    ],
+                    "response_field_paths": [
+                        "_metadata",
+                        "_metadata.links",
+                        "_metadata.links.next",
+                        "_metadata.links.prev",
+                        "_metadata.total",
+                        "search",
+                        "search[]",
+                        "search[].author",
+                        "search[].author.id",
+                        "search[].author.karma",
+                        "search[].author.username",
+                        "search[].content",
+                        "search[].created_time",
+                        "search[].dislikes",
+                        "search[].edited_by",
+                        "search[].forum_id",
+                        "search[].has_quote",
+                        "search[].id",
+                        "search[].is_edited",
+                        "search[].is_legacy",
+                        "search[].is_pinned",
+                        "search[].is_topic",
+                        "search[].likes",
+                        "search[].quoted_post_id",
+                        "search[].thread_id",
+                        "search[].thread_title"
+                    ],
+                    "notes": [
+                        "Standalone: call /forum/search directly. Torn limits forum search to 20 searches per player per minute (code 5) and returns up to 20 posts per page."
+                    ],
+                    "can_use_generic_endpoint": false,
+                    "requires_direct_endpoint_only": true
+                },
+                {
                     "name": "thread",
                     "in_selection_enum": true,
                     "standalone_only": false,
@@ -11697,6 +11875,159 @@
                     "response_field_paths": [
                         "selections",
                         "selections[]"
+                    ]
+                },
+                {
+                    "path": "/forum/search",
+                    "method": "get",
+                    "operation_id": "searchForumPosts",
+                    "description": "Requires public access key. <br>Searches the publicly available forum categories the same way the forum search does and returns 20 posts per page, newest first. <br>Use the 'prev' and 'next' links in '_metadata' to move between pages; 'total' is counted on the first page and carried over by these links. <br>This selection is standalone and cannot be used together with other selections. <br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached. <br>The 'name' parameter is the search text. It supports the forum search syntax: '+word' (required), '-word' (excluded) and quoted phrases. <br>The 'target' parameter limits the search to posts of one player ID. <br>The 'cat' parameter limits the search to one forum category ID. <br>Examples:\n * `name=test` - posts containing 'test'.\n * `name=test&target=1` - posts by player 1 containing 'test'.\n * `name=test&target=1&filters=titles` - threads by player 1 with 'test' in the title.\n * `name=+test -bug` - posts containing 'test' but not 'bug'.\n * `name=\"test server\"` - posts containing the exact phrase 'test server'.",
+                    "stability": "Unstable",
+                    "selection_hint": "search",
+                    "standalone_only": true,
+                    "parameters": [
+                        {
+                            "name": "cat",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "$ref": "#/components/schemas/ForumId"
+                            }
+                        },
+                        {
+                            "name": "comment",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "cursor",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "filters",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "all",
+                                "enum": [
+                                    "all",
+                                    "titles",
+                                    "original_posts",
+                                    "replies",
+                                    "polls"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "key",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "name",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "striptags",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "true",
+                                "enum": [
+                                    "true",
+                                    "false"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "target",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "integer",
+                                "format": "int32",
+                                "minimum": 1
+                            }
+                        },
+                        {
+                            "name": "timestamp",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "integer",
+                                        "format": "int32"
+                                    },
+                                    {
+                                        "type": "string"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "response_content_types": [
+                        "application/json"
+                    ],
+                    "response_schema_refs": [
+                        "#/components/schemas/ForumId",
+                        "#/components/schemas/ForumPost",
+                        "#/components/schemas/ForumPostId",
+                        "#/components/schemas/ForumSearchPost",
+                        "#/components/schemas/ForumSearchResponse",
+                        "#/components/schemas/ForumThreadAuthor",
+                        "#/components/schemas/ForumThreadId",
+                        "#/components/schemas/RequestLinks",
+                        "#/components/schemas/RequestMetadataWithLinksAndTotal",
+                        "#/components/schemas/UserId"
+                    ],
+                    "response_top_level_fields": [
+                        "_metadata",
+                        "search"
+                    ],
+                    "response_field_paths": [
+                        "_metadata",
+                        "_metadata.links",
+                        "_metadata.links.next",
+                        "_metadata.links.prev",
+                        "_metadata.total",
+                        "search",
+                        "search[]",
+                        "search[].author",
+                        "search[].author.id",
+                        "search[].author.karma",
+                        "search[].author.username",
+                        "search[].content",
+                        "search[].created_time",
+                        "search[].dislikes",
+                        "search[].edited_by",
+                        "search[].forum_id",
+                        "search[].has_quote",
+                        "search[].id",
+                        "search[].is_edited",
+                        "search[].is_legacy",
+                        "search[].is_pinned",
+                        "search[].is_topic",
+                        "search[].likes",
+                        "search[].quoted_post_id",
+                        "search[].thread_id",
+                        "search[].thread_title"
                     ]
                 },
                 {
@@ -12484,6 +12815,7 @@
                     ],
                     "required_path_parameters": [],
                     "response_schema_refs": [
+                        "#/components/schemas/KeyLogParameterNameEnum",
                         "#/components/schemas/KeyLogResponse"
                     ],
                     "response_top_level_fields": [
@@ -12495,6 +12827,11 @@
                         "log[].comment",
                         "log[].id",
                         "log[].ip",
+                        "log[].is_cached",
+                        "log[].parameters",
+                        "log[].parameters[]",
+                        "log[].parameters[].name",
+                        "log[].parameters[].value",
                         "log[].selections",
                         "log[].timestamp",
                         "log[].type"
@@ -12679,6 +13016,7 @@
                         "application/json"
                     ],
                     "response_schema_refs": [
+                        "#/components/schemas/KeyLogParameterNameEnum",
                         "#/components/schemas/KeyLogResponse"
                     ],
                     "response_top_level_fields": [
@@ -12690,6 +13028,11 @@
                         "log[].comment",
                         "log[].id",
                         "log[].ip",
+                        "log[].is_cached",
+                        "log[].parameters",
+                        "log[].parameters[]",
+                        "log[].parameters[].name",
+                        "log[].parameters[].value",
                         "log[].selections",
                         "log[].timestamp",
                         "log[].type"
@@ -23492,6 +23835,7 @@
                         "key",
                         "limit",
                         "sort",
+                        "sortby",
                         "timestamp",
                         "to"
                     ],
@@ -23584,6 +23928,7 @@
                         "key",
                         "limit",
                         "sort",
+                        "sortby",
                         "timestamp",
                         "to"
                     ],
@@ -26172,6 +26517,8 @@
                         "organizedCrime.rewards.items[]",
                         "organizedCrime.rewards.items[].id",
                         "organizedCrime.rewards.items[].quantity",
+                        "organizedCrime.rewards.items[].uids",
+                        "organizedCrime.rewards.items[].uids[]",
                         "organizedCrime.rewards.money",
                         "organizedCrime.rewards.payout",
                         "organizedCrime.rewards.payout.paid_at",
@@ -26266,6 +26613,8 @@
                         "organizedcrimes[].rewards.items[]",
                         "organizedcrimes[].rewards.items[].id",
                         "organizedcrimes[].rewards.items[].quantity",
+                        "organizedcrimes[].rewards.items[].uids",
+                        "organizedcrimes[].rewards.items[].uids[]",
                         "organizedcrimes[].rewards.money",
                         "organizedcrimes[].rewards.payout",
                         "organizedcrimes[].rewards.payout.paid_at",
@@ -27253,6 +27602,7 @@
                         "key",
                         "limit",
                         "sort",
+                        "sortby",
                         "striptags",
                         "timestamp",
                         "to"
@@ -27320,6 +27670,7 @@
                         "key",
                         "limit",
                         "sort",
+                        "sortby",
                         "striptags",
                         "timestamp",
                         "to"
@@ -28007,6 +28358,19 @@
                             }
                         },
                         {
+                            "name": "sortby",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "timestamp",
+                                "enum": [
+                                    "timestamp",
+                                    "id"
+                                ]
+                            }
+                        },
+                        {
                             "name": "timestamp",
                             "in": "query",
                             "required": false,
@@ -28170,6 +28534,19 @@
                                 "enum": [
                                     "DESC",
                                     "ASC"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "sortby",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "timestamp",
+                                "enum": [
+                                    "timestamp",
+                                    "id"
                                 ]
                             }
                         },
@@ -32301,6 +32678,8 @@
                         "organizedCrime.rewards.items[]",
                         "organizedCrime.rewards.items[].id",
                         "organizedCrime.rewards.items[].quantity",
+                        "organizedCrime.rewards.items[].uids",
+                        "organizedCrime.rewards.items[].uids[]",
                         "organizedCrime.rewards.money",
                         "organizedCrime.rewards.payout",
                         "organizedCrime.rewards.payout.paid_at",
@@ -32422,6 +32801,8 @@
                         "organizedcrimes[].rewards.items[]",
                         "organizedcrimes[].rewards.items[].id",
                         "organizedcrimes[].rewards.items[].quantity",
+                        "organizedcrimes[].rewards.items[].uids",
+                        "organizedcrimes[].rewards.items[].uids[]",
                         "organizedcrimes[].rewards.money",
                         "organizedcrimes[].rewards.payout",
                         "organizedcrimes[].rewards.payout.paid_at",
@@ -33837,6 +34218,19 @@
                             }
                         },
                         {
+                            "name": "sortby",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "timestamp",
+                                "enum": [
+                                    "timestamp",
+                                    "id"
+                                ]
+                            }
+                        },
+                        {
                             "name": "striptags",
                             "in": "query",
                             "required": false,
@@ -33991,6 +34385,19 @@
                             }
                         },
                         {
+                            "name": "sortby",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "timestamp",
+                                "enum": [
+                                    "timestamp",
+                                    "id"
+                                ]
+                            }
+                        },
+                        {
                             "name": "striptags",
                             "in": "query",
                             "required": false,
@@ -34072,7 +34479,7 @@
                     "path": "/user/search",
                     "method": "get",
                     "operation_id": "getUsersSearch",
-                    "description": "Requires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.",
+                    "description": "Requires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.<br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached.",
                     "stability": "Unstable",
                     "selection_hint": "search",
                     "standalone_only": true,

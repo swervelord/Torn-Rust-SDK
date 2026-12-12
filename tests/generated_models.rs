@@ -78,7 +78,19 @@ fn spec_overrides_apply_wire_name_and_type_changes() {
     // retypes TornItemStats.name as a plain string.
     assert!(SPEC_OVERRIDES.contains(&("TornItemStatsResponse", "itemdetails", "wire_name")));
     assert!(SPEC_OVERRIDES.contains(&("TornItemStats", "name", "type")));
-    assert_eq!(SPEC_OVERRIDES.len(), 2);
+    // 6.24.1 compatibility relaxations: stored key-log rows and reward items predating the new
+    // required fields, and the January 1, 2027 torn/stats communication shape.
+    for (schema, property) in [
+        ("KeyLogResponse", "is_cached"),
+        ("KeyLogResponse", "parameters"),
+        ("FactionCrimeRewardItem", "uids"),
+        ("TornCityStatsResponse", "mails_friends"),
+        ("TornCityStatsResponse", "mails_coworkers"),
+        ("TornCityStatsResponse", "mails_spouses"),
+    ] {
+        assert!(SPEC_OVERRIDES.contains(&(schema, property, "optional")));
+    }
+    assert_eq!(SPEC_OVERRIDES.len(), 8);
     // TornHalloweenUpgrade.type is gone from the spec and UserTrade.items is optional upstream.
     let upgrade =
         json!({"id":1,"name":"Basket","description":"d","flavor":"f","cost":5,"requirement":0});

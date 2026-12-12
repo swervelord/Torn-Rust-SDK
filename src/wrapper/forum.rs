@@ -3,8 +3,8 @@
 use crate::client::{DataRequestOptions, TornClient};
 use crate::models::generated::RawSelectionBundle;
 use crate::models::generated::openapi::{
-    ForumCategoriesResponse, ForumLookupResponse, ForumPostsResponse, ForumThreadResponse,
-    ForumThreadsResponse, TimestampResponse,
+    ForumCategoriesResponse, ForumLookupResponse, ForumPostsResponse, ForumSearchResponse,
+    ForumThreadResponse, ForumThreadsResponse, TimestampResponse,
 };
 use crate::transport::HttpTransport;
 use crate::wrapper::error::SdkError;
@@ -94,6 +94,7 @@ impl<T: HttpTransport> ForumApi<'_, T> {
         "categories",
         "lookup",
         "posts",
+        "search",
     ];
 
     /// Returns the underlying low-level client.
@@ -159,6 +160,23 @@ impl<T: HttpTransport> ForumApi<'_, T> {
             self.client,
             "forum",
             vec!["posts".to_string()],
+            options.into_data_request_options(),
+        )
+        .await
+    }
+
+    /// Typed helper for `forum.search` (`GET /v2/forum/search`, Public key, standalone).
+    ///
+    /// Set the query with `base.name` (`+word`, `-word`, `"phrase"`), `base.target`, `base.cat`,
+    /// `base.filters` (`all`, `titles`, `original_posts`, `replies`, `polls`), `base.striptags`
+    /// and [`BaseOptions::with_cursor`]. Torn returns up to 20 posts per page and allows 20
+    /// searches per player per minute (code 5).
+    pub async fn search(&self, options: ForumOptions) -> Result<ForumSearchResponse, SdkError> {
+        validate_options_for_selection("search", &options)?;
+        execute_typed(
+            self.client,
+            "forum",
+            vec!["search".to_string()],
             options.into_data_request_options(),
         )
         .await
@@ -244,6 +262,7 @@ impl<T: HttpTransport> ForumApi<'_, T> {
         categories_raw => "categories",
         lookup_raw => "lookup",
         posts_raw => "posts",
+        search_raw => "search",
     );
 }
 

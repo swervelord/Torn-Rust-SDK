@@ -180,6 +180,14 @@ impl BaseOptions {
         self
     }
 
+    /// Sets `sortby` (spec 6.24.1): faction crimes take `created_at`, `executed_at`, `ready_at` or
+    /// `expired_at`; user and faction attacks/revives take `timestamp` (default) or `id`, in which
+    /// case `from`/`to` are IDs. Prefer it over the deprecated crime `filters` field values and
+    /// attack/revive `filters=idFilter` (removal scheduled for July 1, 2027).
+    pub fn with_sort_by(self, sort_by: impl Into<String>) -> Self {
+        self.with_extra_filter("sortby", sort_by)
+    }
+
     /// Sets `nanostamp` (user `log` paging cursor, spec 6.22).
     pub fn with_nanostamp(self, nanostamp: impl Into<String>) -> Self {
         self.with_extra_filter("nanostamp", nanostamp)

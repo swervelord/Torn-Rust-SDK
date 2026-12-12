@@ -271,12 +271,12 @@ async fn detect_key_info_groups_keys_of_one_owner() {
 
 #[test]
 fn constants_and_embedded_capabilities_need_no_filesystem() {
-    assert_eq!(torn_sdk::SPEC_VERSION, "6.22.0");
+    assert_eq!(torn_sdk::SPEC_VERSION, "6.24.1");
     assert_eq!(torn_sdk::SDK_VERSION, env!("CARGO_PKG_VERSION"));
     assert_eq!(torn_sdk::SPEC_SHA256.len(), 64);
     assert_eq!(
         torn_sdk::CapabilitiesDocument::embedded().spec.version,
-        "6.22.0"
+        "6.24.1"
     );
 }
 

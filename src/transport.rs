@@ -37,6 +37,9 @@ pub struct TransportRequest {
     pub api_key: String,
     /// Optional per-request timeout override.
     pub timeout: Option<Duration>,
+    /// Extra request headers set by the SDK (for example `X-Http-Status-Codes` on v2). Custom
+    /// transports should send them. Never holds the API key.
+    pub headers: BTreeMap<String, String>,
 }
 
 impl fmt::Debug for TransportRequest {
@@ -49,6 +52,7 @@ impl fmt::Debug for TransportRequest {
             .field("api_version", &self.api_version)
             .field("api_key", &redacted_secret(&self.api_key))
             .field("timeout", &self.timeout)
+            .field("headers", &self.headers)
             .finish()
     }
 }
@@ -214,6 +218,9 @@ fn build_request(
         TransportMethod::Get => client.get(url),
     };
     let mut builder = builder.header(AUTHORIZATION, format!("ApiKey {}", request.api_key));
+    for (name, value) in &request.headers {
+        builder = builder.header(name.as_str(), value.as_str());
+    }
     if let Some(timeout) = request.timeout {
         builder = builder.timeout(timeout);
     }
@@ -278,6 +285,7 @@ mod tests {
             api_version,
             api_key: "abc".to_string(),
             timeout: None,
+            headers: BTreeMap::new(),
         }
     }
 
@@ -344,6 +352,7 @@ mod tests {
             api_version: ApiVersion::V2,
             api_key: "super-secret-key-12345".to_string(),
             timeout: Some(Duration::from_secs(5)),
+            headers: BTreeMap::new(),
         };
 
         let debug = format!("{request:?}");

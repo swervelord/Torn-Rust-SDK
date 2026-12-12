@@ -1,7 +1,13 @@
 {
   "endpoint_selection_overrides": {},
   "standalone_selections": {},
-  "selection_notes": {},
+  "selection_notes": {
+    "forum": {
+      "search": [
+        "Standalone: call /forum/search directly. Torn limits forum search to 20 searches per player per minute (code 5) and returns up to 20 posts per page."
+      ]
+    }
+  },
   "selection_aliases": {
     "faction": {
       "dirtbombs": "dirtybombs"
@@ -81,6 +87,13 @@
       "timestamp": {
         "can_use_generic_endpoint": false,
         "requires_direct_endpoint_only": true
+      }
+    },
+    "forum": {
+      "search": {
+        "can_use_generic_endpoint": false,
+        "requires_direct_endpoint_only": true,
+        "standalone_only": true
       }
     }
   }

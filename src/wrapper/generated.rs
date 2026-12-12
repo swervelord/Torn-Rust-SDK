@@ -228,6 +228,8 @@ pub struct GetFactionGenericParams {
     pub cat: Option<GetFactionGenericCatParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "stat")]
     pub stat: Option<FactionStatEnum>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sortby")]
+    pub sortby: Option<GetFactionGenericSortbyParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
     pub filters: Option<GetFactionGenericFiltersParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "striptags")]
@@ -252,6 +254,8 @@ pub struct GetMyFactionApplicationsParams {
 pub struct GetMyFactionAttacksParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
     pub filters: Option<Vec<ApiFiltersAttacksRevivesEnum>>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sortby")]
+    pub sortby: Option<GetMyFactionAttacksSortbyParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
     pub limit: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "sort")]
@@ -269,6 +273,8 @@ pub struct GetMyFactionAttacksParams {
 pub struct GetMyFactionAttacksSimplifiedParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
     pub filters: Option<Vec<ApiFiltersAttacksRevivesEnum>>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sortby")]
+    pub sortby: Option<GetMyFactionAttacksSimplifiedSortbyParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
     pub limit: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "sort")]
@@ -359,6 +365,8 @@ pub struct GetMyFactionCrimeExpParams {
 pub struct GetMyFactionOrganizedCrimesParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "cat")]
     pub cat: Option<GetMyFactionOrganizedCrimesCatParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sortby")]
+    pub sortby: Option<GetMyFactionOrganizedCrimesSortbyParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
     pub filters: Option<GetMyFactionOrganizedCrimesFiltersParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
@@ -539,6 +547,8 @@ pub struct GetMyFactionReportsParams {
 pub struct GetMyFactionRevivesParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
     pub filters: Option<Vec<ApiFiltersAttacksRevivesEnum>>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sortby")]
+    pub sortby: Option<GetMyFactionRevivesSortbyParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
     pub limit: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "sort")]
@@ -558,6 +568,8 @@ pub struct GetMyFactionRevivesParams {
 pub struct GetMyFactionRevivesSimplifiedParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
     pub filters: Option<Vec<ApiFiltersAttacksRevivesEnum>>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sortby")]
+    pub sortby: Option<GetMyFactionRevivesSimplifiedSortbyParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
     pub limit: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "sort")]
@@ -1142,6 +1154,25 @@ pub struct GetForumCategoriesParams {
 pub struct GetForumLookupParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
     pub timestamp: Option<GetForumLookupTimestampParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
+    pub comment: Option<String>,
+}
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct SearchForumPostsParams {
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "name")]
+    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "target")]
+    pub target: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
+    pub filters: Option<SearchForumPostsFiltersParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "cat")]
+    pub cat: Option<ForumId>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "striptags")]
+    pub striptags: Option<SearchForumPostsStriptagsParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "cursor")]
+    pub cursor: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
+    pub timestamp: Option<SearchForumPostsTimestampParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
     pub comment: Option<String>,
 }
@@ -2346,6 +2377,8 @@ pub struct GetMyAmmoParams {
 pub struct GetMyAttacksParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
     pub filters: Option<Vec<ApiFiltersAttacksRevivesEnum>>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sortby")]
+    pub sortby: Option<GetMyAttacksSortbyParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
     pub limit: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "sort")]
@@ -2363,6 +2396,8 @@ pub struct GetMyAttacksParams {
 pub struct GetMyAttacksSimplifiedParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
     pub filters: Option<Vec<ApiFiltersAttacksRevivesEnum>>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sortby")]
+    pub sortby: Option<GetMyAttacksSimplifiedSortbyParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
     pub limit: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "sort")]
@@ -2935,6 +2970,8 @@ pub struct GetMyReportsParams {
 pub struct GetMyRevivesParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
     pub filters: Option<Vec<ApiFiltersAttacksRevivesEnum>>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sortby")]
+    pub sortby: Option<GetMyRevivesSortbyParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
     pub limit: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "sort")]
@@ -2954,6 +2991,8 @@ pub struct GetMyRevivesParams {
 pub struct GetMyRevivesSimplifiedParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "filters")]
     pub filters: Option<Vec<ApiFiltersAttacksRevivesEnum>>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sortby")]
+    pub sortby: Option<GetMyRevivesSimplifiedSortbyParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
     pub limit: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "sort")]
@@ -4716,6 +4755,39 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
     ) -> Result<ForumLookupResponse, SdkError> {
         let plan = request_plan("/forum/lookup", &[], &params)?;
         execute_json(self.client, plan, options).await
+    }
+    #[doc = "Search forum posts (`GET /forum/search`).\n\nRequires public access key. <br>Searches the publicly available forum categories the same way the forum search does and returns 20 posts per page, newest first. <br>Use the 'prev' and 'next' links in '_metadata' to move between pages; 'total' is counted on the first page and carried over by these links. <br>This selection is standalone and cannot be used together with other selections. <br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached. <br>The 'name' parameter is the search text. It supports the forum search syntax: '+word' (required), '-word' (excluded) and quoted phrases. <br>The 'target' parameter limits the search to posts of one player ID. <br>The 'cat' parameter limits the search to one forum category ID. <br>Examples:\n * `name=test` - posts containing 'test'.\n * `name=test&target=1` - posts by player 1 containing 'test'.\n * `name=test&target=1&filters=titles` - threads by player 1 with 'test' in the title.\n * `name=+test -bug` - posts containing 'test' but not 'bug'.\n * `name=\"test server\"` - posts containing the exact phrase 'test server'.\n\nUpstream stability: Unstable."]
+    pub async fn search_forum_posts(
+        &self,
+        params: SearchForumPostsParams,
+        options: ExecutionOptions,
+    ) -> Result<ForumSearchResponse, SdkError> {
+        let plan = request_plan("/forum/search", &[], &params)?;
+        execute_json(self.client, plan, options).await
+    }
+    #[doc = "Pager over `GET /forum/search` following `_metadata.links`; each page decodes into [`ForumSearchResponse`]."]
+    pub fn search_forum_posts_pages(
+        &self,
+        params: SearchForumPostsParams,
+        options: PageOptions,
+    ) -> Result<TypedPaginator<'a, T, ForumSearchResponse>, SdkError> {
+        let plan = request_plan("/forum/search", &[], &params)?;
+        Ok(self
+            .client
+            .paginate_request(first_request(plan)?, options)
+            .typed())
+    }
+    #[doc = "Typed item stream over `GET /forum/search` pages: yields every [`ForumSearchPost`] of the spec-known list, honoring `PageOptions::limit`/`max_pages`."]
+    pub fn search_forum_posts_items(
+        &self,
+        params: SearchForumPostsParams,
+        options: PageOptions,
+    ) -> Result<impl Stream<Item = Result<ForumSearchPost, ClientError>> + 'a, SdkError> {
+        let plan = request_plan("/forum/search", &[], &params)?;
+        Ok(self
+            .client
+            .paginate_request(first_request(plan)?, options)
+            .typed_items::<ForumSearchPost>())
     }
     #[doc = "Get threads across all forum categories (`GET /forum/threads`).\n\nRequires public access key. <br>\n\nUpstream stability: Stable."]
     pub async fn get_forum_all_threads(
@@ -6969,7 +7041,7 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
             .paginate_request(first_request(plan)?, options)
             .typed_items::<ReviveSimplified>())
     }
-    #[doc = "Search users by name or other criteria (`GET /user/search`).\n\nRequires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.\n\nUpstream stability: Unstable."]
+    #[doc = "Search users by name or other criteria (`GET /user/search`).\n\nRequires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.<br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached.\n\nUpstream stability: Unstable."]
     pub async fn get_users_search(
         &self,
         params: GetUsersSearchParams,
@@ -7471,6 +7543,7 @@ pub fn decode_operation_response(
         "getForumGeneric" => decode_as::<GetForumGenericResponse>(json, mode),
         "getForumCategories" => decode_as::<ForumCategoriesResponse>(json, mode),
         "getForumLookup" => decode_as::<ForumLookupResponse>(json, mode),
+        "searchForumPosts" => decode_as::<ForumSearchResponse>(json, mode),
         "getForumAllThreads" => decode_as::<ForumThreadsResponse>(json, mode),
         "getForumTimestamp" => decode_as::<TimestampResponse>(json, mode),
         "getForumThreads" => decode_as::<ForumThreadsResponse>(json, mode),

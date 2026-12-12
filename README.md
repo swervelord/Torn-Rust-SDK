@@ -3,13 +3,13 @@
 Typed, async Rust client for the [Torn](https://www.torn.com) API: every v2 endpoint as a typed
 method, with key pooling, rate limiting, retries, batching and pagination handled for you.
 
-Supports Torn API v2 **6.22.0** (v1 is used only for the few selections v2 does not serve).
+Supports Torn API v2 **6.24.1** (v1 is used only for the few selections v2 does not serve).
 Requires Rust 1.85 or newer.
 
 ## Install
 
 ```sh
-cargo add torn-sdk --git https://github.com/swervelord/Torn-Rust-SDK --tag v1.0.0
+cargo add torn-sdk --git https://github.com/swervelord/Torn-Rust-SDK --tag v1.1.0
 cargo add tokio --features macros,rt-multi-thread
 ```
 
@@ -17,7 +17,7 @@ Or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-torn-sdk = { git = "https://github.com/swervelord/Torn-Rust-SDK", tag = "v1.0.0" }
+torn-sdk = { git = "https://github.com/swervelord/Torn-Rust-SDK", tag = "v1.1.0" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -83,7 +83,7 @@ There are two typed layers; both return the models generated from the Torn OpenA
 
 - Resource helpers: `sdk.user()`, `faction()`, `market()`, `torn()`, `company()`, `forum()`,
   `key()`, `property()`, `racing()`, with one method per selection and an options builder.
-- `sdk.openapi()`: every v2 operation (249 of them), named after the spec's operation id
+- `sdk.openapi()`: every v2 operation (250 of them), named after the spec's operation id
   (`getFactionMembers` becomes `get_faction_members`), with a generated parameter struct.
 
 ```rust,no_run
@@ -249,12 +249,21 @@ path and the raw response. Details: [error guide](docs/guides/ERRORS.md).
 
 ## Rate limits & retries
 
-- Torn allows **100 requests per minute per key**, and all keys of one player share that budget.
-  The SDK tracks a rolling 60-second window per key, so normal use never hits code 5: when every
+- Torn allows **100 requests per user per rolling 60 seconds**, shared by all keys of that player,
+  and **5,000 per IP per rolling 60 seconds**. Each request ages out on its own; there is no
+  fixed-minute reset. The SDK tracks a rolling 60-second window per key, so normal use never hits code 5: when every
   key is out of budget, the call waits for the window instead of failing.
 - Group keys of the same player with `ExecutorConfig::key_groups`, or let the SDK find them with
   `detect_key_owners: true`.
-- All keys also share a 5000 requests per minute per-IP budget.
+- All keys also share a rolling 5000-request per-IP budget. Budgets are local to the process:
+  other processes or services using the same player's keys or IP are invisible to it, and a key
+  whose owner is unknown is budgeted on its own.
+- Torn logs requests it answers from its own cache (`is_cached` in `key/log`), but those use no
+  key quota; responses from the SDK's optional cache make no request at all.
+- Torn currently sends errors with HTTP 200. `ExecutorConfig { http_status_codes: true, .. }` (or
+  `TORN_HTTP_STATUS_CODES=true`) sends `X-Http-Status-Codes: true` on v2 requests so errors carry
+  their real status; Torn plans this as the v2 default on June 1, 2027. Either way the JSON error
+  body is decoded into `ExecutorError::Api` with `code` and `status`.
 - HTTP 429/5xx, network errors and temporary Torn errors are retried with exponential backoff
   (500 ms base, full jitter, 30 s cap), honoring `Retry-After`. `max_attempts` defaults to 4.
 - `ExecutionOptions::with_deadline` bounds a call including waits and retries;

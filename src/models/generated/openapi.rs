@@ -15,7 +15,49 @@ where
 pub const SPEC_OVERRIDES: &[(&str, &str, &str)] = &[
     ("TornItemStatsResponse", "itemdetails", "wire_name"),
     ("TornItemStats", "name", "type"),
+    ("KeyLogResponse", "is_cached", "optional"),
+    ("KeyLogResponse", "parameters", "optional"),
+    ("FactionCrimeRewardItem", "uids", "optional"),
+    ("TornCityStatsResponse", "mails_friends", "optional"),
+    ("TornCityStatsResponse", "mails_coworkers", "optional"),
+    ("TornCityStatsResponse", "mails_spouses", "optional"),
 ];
+
+fn spec_override_faction_crime_reward_item_uids<T: Default>() -> T {
+    crate::models::support::note_relaxed_field("FactionCrimeRewardItem.uids");
+    T::default()
+}
+
+fn spec_override_key_log_response_log_item_is_cached<T: Default>() -> T {
+    crate::models::support::note_relaxed_field("KeyLogResponseLogItem.is_cached");
+    T::default()
+}
+
+fn spec_override_key_log_response_log_item_parameters<T: Default>() -> T {
+    crate::models::support::note_relaxed_field("KeyLogResponseLogItem.parameters");
+    T::default()
+}
+
+fn spec_override_torn_city_stats_response_stats_communication_mails_coworkers<T: Default>() -> T {
+    crate::models::support::note_relaxed_field(
+        "TornCityStatsResponseStatsCommunication.mails_coworkers",
+    );
+    T::default()
+}
+
+fn spec_override_torn_city_stats_response_stats_communication_mails_friends<T: Default>() -> T {
+    crate::models::support::note_relaxed_field(
+        "TornCityStatsResponseStatsCommunication.mails_friends",
+    );
+    T::default()
+}
+
+fn spec_override_torn_city_stats_response_stats_communication_mails_spouses<T: Default>() -> T {
+    crate::models::support::note_relaxed_field(
+        "TornCityStatsResponseStatsCommunication.mails_spouses",
+    );
+    T::default()
+}
 
 pub type AmmoId = i64;
 
@@ -55,6 +97,80 @@ crate::open_untagged_union! {
         Variant32(ErrorCityStatsCronFailed),
         Variant33(ErrorEndpointClosedUntilAttackingPeriod),
         Variant34(ErrorNoCompetitionAvailable),
+    }
+}
+
+crate::open_untagged_union! {
+    ApiError400 {
+        Variant1(ErrorWrongFields),
+        Variant2(ErrorIncorrectCategory),
+        Variant3(ErrorOnlyAvailableInApiV1),
+        Variant4(ErrorOnlyAvailableInApiV2),
+        Variant5(ErrorInvalidStatRequested),
+        Variant6(ErrorOnlyCategoryOrStatsAllowed),
+        Variant7(ErrorIncorrectLogId),
+        Variant8(ErrorCategorySelectionUnavailableForInteractionLogs),
+    }
+}
+
+crate::open_untagged_union! {
+    ApiError401 {
+        Variant1(ErrorKeyEmpty),
+        Variant2(ErrorIncorrectKey),
+    }
+}
+
+crate::open_untagged_union! {
+    ApiError403 {
+        Variant1(ErrorIncorrectIdEntityRelation),
+        Variant2(ErrorIpBlocked),
+        Variant3(ErrorKeyOwnerInFederalJail),
+        Variant4(ErrorKeyTemporaryDisabled),
+        Variant5(ErrorLogUnavailable),
+        Variant6(ErrorAccessLevelTooLow),
+        Variant7(ErrorApiKeyPaused),
+    }
+}
+
+crate::open_untagged_union! {
+    ApiError404 {
+        Variant1(ErrorWrongType),
+        Variant2(ErrorIncorrectId),
+        Variant3(ErrorFileDoesNotExist),
+        Variant4(ErrorCityStatsCronFailed),
+        Variant5(ErrorNoCompetitionAvailable),
+    }
+}
+
+crate::open_untagged_union! {
+    ApiError409 {
+        Variant1(ErrorMustMigrateToCrimesV2),
+        Variant2(ErrorRaceNotFinished),
+        Variant3(ErrorMustMigrateToOrganizedCrimesV2),
+        Variant4(ErrorEndpointClosedUntilAttackingPeriod),
+    }
+}
+
+crate::open_untagged_union! {
+    ApiError429 {
+        Variant1(ErrorTooManyRequests),
+        Variant2(ErrorKeyChangeCooldown),
+        Variant3(ErrorDailyReadLimitReached),
+    }
+}
+
+crate::open_untagged_union! {
+    ApiError500 {
+        Variant1(ErrorUnknown),
+        Variant2(ErrorKeyReadError),
+        Variant3(ErrorBackendError),
+    }
+}
+
+crate::open_untagged_union! {
+    ApiError503 {
+        Variant1(ErrorApiDisabled),
+        Variant2(ErrorClosedTemporarily),
     }
 }
 
@@ -2010,6 +2126,12 @@ pub struct FactionCrimeRewardItem {
     pub id: ItemId,
     #[serde(rename = "quantity")]
     pub quantity: i64,
+    #[serde(
+        default = "spec_override_faction_crime_reward_item_uids",
+        skip_serializing_if = "Option::is_none"
+    )]
+    #[serde(rename = "uids")]
+    pub uids: Option<Vec<ItemUid>>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -7699,6 +7821,52 @@ pub struct ForumPostsResponse {
     pub _metadata: RequestMetadataWithLinks,
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ForumSearchPost {
+    #[serde(rename = "id")]
+    pub id: ForumPostId,
+    #[serde(rename = "thread_id")]
+    pub thread_id: ForumThreadId,
+    #[serde(rename = "author")]
+    pub author: ForumThreadAuthor,
+    #[serde(rename = "is_legacy")]
+    pub is_legacy: bool,
+    #[serde(rename = "is_topic")]
+    pub is_topic: bool,
+    #[serde(rename = "is_edited")]
+    pub is_edited: bool,
+    #[serde(rename = "is_pinned")]
+    pub is_pinned: bool,
+    #[serde(rename = "created_time")]
+    pub created_time: i64,
+    #[serde(deserialize_with = "deserialize_required_nullable")]
+    #[serde(rename = "edited_by")]
+    pub edited_by: Option<UserId>,
+    #[serde(rename = "has_quote")]
+    pub has_quote: bool,
+    #[serde(deserialize_with = "deserialize_required_nullable")]
+    #[serde(rename = "quoted_post_id")]
+    pub quoted_post_id: Option<i64>,
+    #[serde(rename = "content")]
+    pub content: String,
+    #[serde(rename = "likes")]
+    pub likes: i64,
+    #[serde(rename = "dislikes")]
+    pub dislikes: i64,
+    #[serde(rename = "thread_title")]
+    pub thread_title: String,
+    #[serde(rename = "forum_id")]
+    pub forum_id: ForumId,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ForumSearchResponse {
+    #[serde(rename = "search")]
+    pub search: Vec<ForumSearchPost>,
+    #[serde(rename = "_metadata")]
+    pub _metadata: RequestMetadataWithLinksAndTotal,
+}
+
 crate::open_untagged_union! {
     ForumSelectionName {
         Variant1(ForumSelectionNameVariant1),
@@ -7710,6 +7878,7 @@ crate::open_str_enum! {
     ForumSelectionNameVariant1 {
         Categories => "categories",
         Posts => "posts",
+        Search => "search",
         Thread => "thread",
         Threads => "threads",
         Lookup => "lookup",
@@ -8373,6 +8542,15 @@ crate::open_str_enum! {
 }
 
 crate::open_str_enum! {
+    GetFactionGenericSortbyParameter {
+        CreatedAt => "created_at",
+        ExecutedAt => "executed_at",
+        ReadyAt => "ready_at",
+        ExpiredAt => "expired_at",
+    }
+}
+
+crate::open_str_enum! {
     GetFactionGenericStriptagsParameter {
         True => "true",
         False => "false",
@@ -8545,13 +8723,16 @@ pub struct GetForumGenericResponse {
     pub threads: Option<Vec<ForumThreadBase>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "_metadata")]
-    pub _metadata: Option<RequestMetadataWithLinks>,
+    pub _metadata: Option<GetForumGenericResponseMetadata>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "thread")]
     pub thread: Option<ForumThreadExtended>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "posts")]
     pub posts: Option<Vec<ForumPost>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "search")]
+    pub search: Option<Vec<ForumSearchPost>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "selections")]
     pub selections: Option<Vec<ForumSelectionName>>,
@@ -8570,6 +8751,15 @@ pub struct GetForumGenericResponseCategoriesItem {
     pub acronym: String,
     #[serde(rename = "threads")]
     pub threads: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct GetForumGenericResponseMetadata {
+    #[serde(rename = "links")]
+    pub links: RequestLinks,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "total")]
+    pub total: Option<i64>,
 }
 
 crate::open_str_enum! {
@@ -8745,6 +8935,10 @@ pub struct GetKeyGenericResponseLogItem {
     pub comment: Option<String>,
     #[serde(rename = "ip")]
     pub ip: String,
+    #[serde(rename = "parameters")]
+    pub parameters: Vec<GetKeyGenericResponseLogItemParametersItem>,
+    #[serde(rename = "is_cached")]
+    pub is_cached: bool,
 }
 
 crate::open_untagged_union! {
@@ -8752,6 +8946,14 @@ crate::open_untagged_union! {
         Variant1(i64),
         Variant2(String),
     }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct GetKeyGenericResponseLogItemParametersItem {
+    #[serde(rename = "name")]
+    pub name: KeyLogParameterNameEnum,
+    #[serde(rename = "value")]
+    pub value: String,
 }
 
 crate::open_untagged_union! {
@@ -9030,6 +9232,13 @@ crate::open_str_enum! {
     }
 }
 
+crate::open_str_enum! {
+    GetMyAttacksSimplifiedSortbyParameter {
+        Timestamp => "timestamp",
+        Id => "id",
+    }
+}
+
 crate::open_untagged_union! {
     GetMyAttacksSimplifiedTimestampParameter {
         Variant1(i64),
@@ -9041,6 +9250,13 @@ crate::open_str_enum! {
     GetMyAttacksSortParameter {
         DESC => "DESC",
         ASC => "ASC",
+    }
+}
+
+crate::open_str_enum! {
+    GetMyAttacksSortbyParameter {
+        Timestamp => "timestamp",
+        Id => "id",
     }
 }
 
@@ -9324,6 +9540,13 @@ crate::open_str_enum! {
     }
 }
 
+crate::open_str_enum! {
+    GetMyFactionAttacksSimplifiedSortbyParameter {
+        Timestamp => "timestamp",
+        Id => "id",
+    }
+}
+
 crate::open_untagged_union! {
     GetMyFactionAttacksSimplifiedTimestampParameter {
         Variant1(i64),
@@ -9335,6 +9558,13 @@ crate::open_str_enum! {
     GetMyFactionAttacksSortParameter {
         DESC => "DESC",
         ASC => "ASC",
+    }
+}
+
+crate::open_str_enum! {
+    GetMyFactionAttacksSortbyParameter {
+        Timestamp => "timestamp",
+        Id => "id",
     }
 }
 
@@ -9528,6 +9758,15 @@ crate::open_str_enum! {
     }
 }
 
+crate::open_str_enum! {
+    GetMyFactionOrganizedCrimesSortbyParameter {
+        CreatedAt => "created_at",
+        ExecutedAt => "executed_at",
+        ReadyAt => "ready_at",
+        ExpiredAt => "expired_at",
+    }
+}
+
 crate::open_untagged_union! {
     GetMyFactionOrganizedCrimesTimestampParameter {
         Variant1(i64),
@@ -9592,6 +9831,13 @@ crate::open_str_enum! {
 }
 
 crate::open_str_enum! {
+    GetMyFactionRevivesSimplifiedSortbyParameter {
+        Timestamp => "timestamp",
+        Id => "id",
+    }
+}
+
+crate::open_str_enum! {
     GetMyFactionRevivesSimplifiedStriptagsParameter {
         True => "true",
         False => "false",
@@ -9609,6 +9855,13 @@ crate::open_str_enum! {
     GetMyFactionRevivesSortParameter {
         DESC => "DESC",
         ASC => "ASC",
+    }
+}
+
+crate::open_str_enum! {
+    GetMyFactionRevivesSortbyParameter {
+        Timestamp => "timestamp",
+        Id => "id",
     }
 }
 
@@ -10005,6 +10258,13 @@ crate::open_str_enum! {
 }
 
 crate::open_str_enum! {
+    GetMyRevivesSimplifiedSortbyParameter {
+        Timestamp => "timestamp",
+        Id => "id",
+    }
+}
+
+crate::open_str_enum! {
     GetMyRevivesSimplifiedStriptagsParameter {
         True => "true",
         False => "false",
@@ -10022,6 +10282,13 @@ crate::open_str_enum! {
     GetMyRevivesSortParameter {
         DESC => "DESC",
         ASC => "ASC",
+    }
+}
+
+crate::open_str_enum! {
+    GetMyRevivesSortbyParameter {
+        Timestamp => "timestamp",
+        Id => "id",
     }
 }
 
@@ -12717,6 +12984,36 @@ pub struct KeyInfoResponseInfoUser {
     pub id: UserId,
 }
 
+crate::open_str_enum! {
+    KeyLogParameterNameEnum {
+        Bonus => "bonus",
+        Cache => "cache",
+        Cat => "cat",
+        Cursor => "cursor",
+        Filters => "filters",
+        From => "from",
+        Id => "id",
+        Ids => "ids",
+        Legacy => "legacy",
+        Limit => "limit",
+        Log => "log",
+        Name => "name",
+        Nanostamp => "nanostamp",
+        Offset => "offset",
+        Report => "report",
+        Sort => "sort",
+        Sortby => "sortby",
+        Stat => "stat",
+        Striptags => "striptags",
+        StripTags => "stripTags",
+        Target => "target",
+        Test => "test",
+        Timestamp => "timestamp",
+        To => "to",
+        Type => "type",
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct KeyLogResponse {
     #[serde(rename = "log")]
@@ -12739,6 +13036,18 @@ pub struct KeyLogResponseLogItem {
     pub comment: Option<String>,
     #[serde(rename = "ip")]
     pub ip: String,
+    #[serde(
+        default = "spec_override_key_log_response_log_item_parameters",
+        skip_serializing_if = "Option::is_none"
+    )]
+    #[serde(rename = "parameters")]
+    pub parameters: Option<Vec<KeyLogResponseLogItemParametersItem>>,
+    #[serde(
+        default = "spec_override_key_log_response_log_item_is_cached",
+        skip_serializing_if = "Option::is_none"
+    )]
+    #[serde(rename = "is_cached")]
+    pub is_cached: Option<bool>,
 }
 
 crate::open_untagged_union! {
@@ -12746,6 +13055,14 @@ crate::open_untagged_union! {
         Variant1(i64),
         Variant2(String),
     }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct KeyLogResponseLogItemParametersItem {
+    #[serde(rename = "name")]
+    pub name: KeyLogParameterNameEnum,
+    #[serde(rename = "value")]
+    pub value: String,
 }
 
 crate::open_untagged_union! {
@@ -15580,6 +15897,30 @@ pub struct RevivesResponse {
     pub _metadata: RequestMetadataWithLinks,
 }
 
+crate::open_str_enum! {
+    SearchForumPostsFiltersParameter {
+        All => "all",
+        Titles => "titles",
+        OriginalPosts => "original_posts",
+        Replies => "replies",
+        Polls => "polls",
+    }
+}
+
+crate::open_str_enum! {
+    SearchForumPostsStriptagsParameter {
+        True => "true",
+        False => "false",
+    }
+}
+
+crate::open_untagged_union! {
+    SearchForumPostsTimestampParameter {
+        Variant1(i64),
+        Variant2(String),
+    }
+}
+
 crate::open_untagged_union! {
     SelectionCategoryEnum {
         Variant1(ReportTypeEnum),
@@ -15818,18 +16159,30 @@ pub struct TornCityStatsResponseStatsCommunication {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "friends")]
     pub friends: Option<i64>,
+    #[serde(
+        default = "spec_override_torn_city_stats_response_stats_communication_mails_friends",
+        skip_serializing_if = "Option::is_none"
+    )]
     #[serde(rename = "mails_friends")]
-    pub mails_friends: i64,
+    pub mails_friends: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "coworkers")]
     pub coworkers: Option<i64>,
+    #[serde(
+        default = "spec_override_torn_city_stats_response_stats_communication_mails_coworkers",
+        skip_serializing_if = "Option::is_none"
+    )]
     #[serde(rename = "mails_coworkers")]
-    pub mails_coworkers: i64,
+    pub mails_coworkers: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "spouses")]
     pub spouses: Option<i64>,
+    #[serde(
+        default = "spec_override_torn_city_stats_response_stats_communication_mails_spouses",
+        skip_serializing_if = "Option::is_none"
+    )]
     #[serde(rename = "mails_spouses")]
-    pub mails_spouses: i64,
+    pub mails_spouses: Option<i64>,
     #[serde(rename = "mails_faction")]
     pub mails_faction: i64,
     #[serde(rename = "mails_total")]
