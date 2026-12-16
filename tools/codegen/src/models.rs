@@ -25,6 +25,16 @@ fn string(v: &Value) -> String {
 fn quoted(s: &str) -> String {
     serde_json::to_string(s).unwrap()
 }
+/// Spells out a trailing plus or minus, so `A+` and `A-` get distinct variant names.
+fn spell_sign(s: &str) -> String {
+    if let Some(head) = s.strip_suffix('+') {
+        format!("{head} plus")
+    } else if let Some(head) = s.strip_suffix('-') {
+        format!("{head} minus")
+    } else {
+        s.to_string()
+    }
+}
 pub fn pascal(s: &str) -> String {
     let mut result = String::new();
     for word in s
@@ -385,7 +395,7 @@ impl<'a> Generator<'a> {
                 .iter()
                 .enumerate()
                 .map(|(i, v)| {
-                    let mut variant = pascal(&string(v));
+                    let mut variant = pascal(&spell_sign(&string(v)));
                     if variant == "Unknown" {
                         variant = "UnknownValue".into();
                     }
@@ -881,6 +891,8 @@ pub type OldItem = Item;"
     #[test]
     fn identifiers_preserve_acronyms_and_escape_keywords() {
         assert_eq!(pascal("get-user-API"), "GetUserAPI");
+        assert_eq!(pascal(&spell_sign("AB+")), "ABPlus");
+        assert_eq!(pascal(&spell_sign("AB-")), "ABMinus");
         assert_eq!(pascal("123-value"), "Value123Value");
         assert_eq!(field_name("camelCase"), "camel_case");
         assert_eq!(field_name("self"), "self_");

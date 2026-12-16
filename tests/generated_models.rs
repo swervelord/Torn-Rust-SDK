@@ -84,13 +84,15 @@ fn spec_overrides_apply_wire_name_and_type_changes() {
         ("KeyLogResponse", "is_cached"),
         ("KeyLogResponse", "parameters"),
         ("FactionCrimeRewardItem", "uids"),
+        ("FactionCrimeRewardPayout", "amount"),
+        ("FactionCrimeUser", "name"),
         ("TornCityStatsResponse", "mails_friends"),
         ("TornCityStatsResponse", "mails_coworkers"),
         ("TornCityStatsResponse", "mails_spouses"),
     ] {
         assert!(SPEC_OVERRIDES.contains(&(schema, property, "optional")));
     }
-    assert_eq!(SPEC_OVERRIDES.len(), 8);
+    assert_eq!(SPEC_OVERRIDES.len(), 11);
     // TornHalloweenUpgrade.type is gone from the spec and UserTrade.items is optional upstream.
     let upgrade =
         json!({"id":1,"name":"Basket","description":"d","flavor":"f","cost":5,"requirement":0});

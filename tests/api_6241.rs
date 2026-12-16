@@ -8,7 +8,8 @@ use serde_json::json;
 use torn_sdk::decode::{decode, decode_strict};
 use torn_sdk::models::generated::openapi::{
     AttacksResponse, FactionCrimeRewardItem, GetMyAttacksSortbyParameter, KeyLogResponse,
-    SearchForumPostsFiltersParameter, TornCityStatsResponse,
+    KeyLogResponseLogItemParametersItemValue, SearchForumPostsFiltersParameter,
+    TornCityStatsResponse,
 };
 use torn_sdk::pagination::PageOptions;
 use torn_sdk::testing::MockTransport;
@@ -297,7 +298,7 @@ fn key_log_reward_uids_and_january_shapes() {
     assert_eq!(row.is_cached, Some(true));
     assert_eq!(
         row.parameters.as_ref().expect("parameters")[0].value,
-        "false"
+        KeyLogResponseLogItemParametersItemValue::Variant1("false".into())
     );
     assert_eq!(
         decode::<KeyLogResponse>(&old).expect("stored row").log[0].is_cached,

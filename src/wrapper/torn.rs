@@ -4,6 +4,7 @@ use crate::client::{DataRequestOptions, TornClient};
 use crate::models::generated::RawSelectionBundle;
 use crate::models::generated::openapi::TornHalloweenResponse;
 use crate::models::generated::openapi::TornHeadlinesResponse;
+use crate::models::generated::openapi::TornItemBonusesResponse;
 use crate::models::generated::openapi::TornMuseumResponse;
 use crate::models::generated::openapi::TornRankedWarTemplatesResponse;
 use crate::models::generated::openapi::{
@@ -190,6 +191,7 @@ impl<T: HttpTransport> TornApi<'_, T> {
         "cards",
         "calendar",
         "honors",
+        "itembonuses",
         "hof",
         "itemammo",
         "itemmods",
@@ -283,6 +285,21 @@ impl<T: HttpTransport> TornApi<'_, T> {
             self.client,
             "torn",
             vec!["items".to_string()],
+            options.into_data_request_options(),
+        )
+        .await
+    }
+
+    /// Typed helper for `torn.itembonuses` (Public key). Without ids it lists every weapon and armor bonus.
+    pub async fn itembonuses(
+        &self,
+        options: TornOptions,
+    ) -> Result<TornItemBonusesResponse, SdkError> {
+        validate_options_for_selection("itembonuses", &options)?;
+        execute_typed(
+            self.client,
+            "torn",
+            vec!["itembonuses".to_string()],
             options.into_data_request_options(),
         )
         .await
@@ -907,6 +924,7 @@ impl<T: HttpTransport> TornApi<'_, T> {
         cards_raw => "cards",
         calendar_raw => "calendar",
         honors_raw => "honors",
+        itembonuses_raw => "itembonuses",
         hof_raw => "hof",
         itemammo_raw => "itemammo",
         itemmods_raw => "itemmods",

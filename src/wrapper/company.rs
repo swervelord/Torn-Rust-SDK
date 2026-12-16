@@ -2,6 +2,7 @@
 
 use crate::client::{DataRequestOptions, TornClient};
 use crate::models::generated::RawSelectionBundle;
+use crate::models::generated::openapi::CompanyIncomeChartResponse;
 use crate::models::generated::openapi::{
     CompaniesResponse, CompaniesSearchResponse, CompanyApplicationsResponse, CompanyLookupResponse,
     CompanyStockResponse, NewsResponse, TimestampResponse,
@@ -83,6 +84,7 @@ impl<T: HttpTransport> CompanyApi<'_, T> {
         "applications",
         "companies",
         "employees",
+        "incomechart",
         "lookup",
         "news",
         "profile",
@@ -237,6 +239,21 @@ impl<T: HttpTransport> CompanyApi<'_, T> {
         .await
     }
 
+    /// Typed helper for `company.incomechart` (Limited key, company director only). `cat` is `month` (default) or `full`.
+    pub async fn incomechart(
+        &self,
+        options: CompanyOptions,
+    ) -> Result<CompanyIncomeChartResponse, SdkError> {
+        validate_options_for_selection(&options)?;
+        execute_typed(
+            self.client,
+            "company",
+            vec!["incomechart".to_string()],
+            options.into_data_request_options(),
+        )
+        .await
+    }
+
     /// Typed helper for `company.stock`.
     pub async fn stock(&self, options: CompanyOptions) -> Result<CompanyStockResponse, SdkError> {
         validate_options_for_selection(&options)?;
@@ -317,6 +334,7 @@ impl<T: HttpTransport> CompanyApi<'_, T> {
         applications_raw => "applications",
         companies_raw => "companies",
         employees_raw => "employees",
+        incomechart_raw => "incomechart",
         lookup_raw => "lookup",
         news_raw => "news",
         profile_raw => "profile",

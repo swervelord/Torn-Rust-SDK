@@ -7,13 +7,13 @@ use crate::models::generated::openapi::{
     FactionBasicResponse, FactionChainReportResponse, FactionChainsResponse,
     FactionContributorsResponse, FactionCrimeExpResponse, FactionCrimeResponse,
     FactionCrimesResponse, FactionHofResponse, FactionLookupResponse, FactionMembersResponse,
-    FactionOngoingChainResponse, FactionPositionsResponse, FactionRacketsResponse,
-    FactionRaidWarReportResponse, FactionRaidsResponse, FactionRankedWarReportResponse,
-    FactionRankedWarResponse, FactionSearchResponse, FactionStatsResponse,
-    FactionTerritoriesOwnershipResponse, FactionTerritoriesResponse,
+    FactionNewsResponse, FactionOngoingChainResponse, FactionPositionsResponse,
+    FactionRacketsResponse, FactionRaidWarReportResponse, FactionRaidsResponse,
+    FactionRankedWarReportResponse, FactionRankedWarResponse, FactionSearchResponse,
+    FactionStatsResponse, FactionTerritoriesOwnershipResponse, FactionTerritoriesResponse,
     FactionTerritoryWarReportResponse, FactionTerritoryWarsHistoryResponse,
-    FactionUpgradesResponse, FactionWarfareResponse, FactionWarsResponse, NewsResponse,
-    ReportsResponse, RevivesFullResponse, RevivesResponse, TimestampResponse,
+    FactionUpgradesResponse, FactionWarfareResponse, FactionWarsResponse, ReportsResponse,
+    RevivesFullResponse, RevivesResponse, TimestampResponse,
 };
 use crate::models::generated::openapi::{
     FactionHeadlinesResponse, FactionInventoryResponse, FactionOcHistoryResponse,
@@ -931,7 +931,7 @@ impl<T: HttpTransport> FactionApi<'_, T> {
     }
 
     /// Typed helper for `faction.news`.
-    pub async fn news(&self, options: FactionOptions) -> Result<NewsResponse, SdkError> {
+    pub async fn news(&self, options: FactionOptions) -> Result<FactionNewsResponse, SdkError> {
         validate_options_for_selection("news", &options)?;
         execute_typed(
             self.client,

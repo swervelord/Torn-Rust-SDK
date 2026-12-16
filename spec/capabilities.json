@@ -1,7 +1,7 @@
 {
     "spec": {
         "title": "Torn API",
-        "version": "6.24.1",
+        "version": "6.28.0",
         "openapi": "3.1.0",
         "source_file": "spec/torn-openapi-current.json"
     },
@@ -17,7 +17,7 @@
             "selection_schema": "CompanySelectionName",
             "selection_schema_ref": "#/components/schemas/CompanySelectionName",
             "selections_accept_unknown_strings": true,
-            "selection_count": 10,
+            "selection_count": 11,
             "generic_supports_legacy": true,
             "generic_parameters": [
                 {
@@ -28,6 +28,9 @@
                         "oneOf": [
                             {
                                 "$ref": "#/components/schemas/CompanyNewsCategory"
+                            },
+                            {
+                                "$ref": "#/components/schemas/CompanyIncomeChartCategoryEnum"
                             }
                         ]
                     }
@@ -140,6 +143,9 @@
                         "oneOf": [
                             {
                                 "$ref": "#/components/schemas/CompanyNewsCategory"
+                            },
+                            {
+                                "$ref": "#/components/schemas/CompanyIncomeChartCategoryEnum"
                             }
                         ]
                     }
@@ -413,6 +419,58 @@
                     "notes": [],
                     "can_use_generic_endpoint": false,
                     "requires_direct_endpoint_only": true
+                },
+                {
+                    "name": "incomechart",
+                    "in_selection_enum": true,
+                    "standalone_only": false,
+                    "fallback_to_v1": false,
+                    "unavailable_in_v2": false,
+                    "endpoints": [
+                        "/company/incomechart"
+                    ],
+                    "query_parameters": [
+                        "cat",
+                        "comment",
+                        "key",
+                        "sort",
+                        "timestamp"
+                    ],
+                    "required_path_parameters": [],
+                    "response_schema_refs": [
+                        "#/components/schemas/CompanyIncomeChart",
+                        "#/components/schemas/CompanyIncomeChartDay",
+                        "#/components/schemas/CompanyIncomeChartResponse",
+                        "#/components/schemas/CompanyIncomeChartStock",
+                        "#/components/schemas/CompanyIncomeChartTotals",
+                        "#/components/schemas/CompanyStockId"
+                    ],
+                    "response_top_level_fields": [
+                        "incomechart"
+                    ],
+                    "response_field_paths": [
+                        "incomechart",
+                        "incomechart.chart",
+                        "incomechart.chart[]",
+                        "incomechart.chart[].income",
+                        "incomechart.chart[].stock",
+                        "incomechart.chart[].stock[]",
+                        "incomechart.chart[].stock[].amount",
+                        "incomechart.chart[].stock[].id",
+                        "incomechart.chart[].stock[].income",
+                        "incomechart.chart[].timestamp",
+                        "incomechart.totals",
+                        "incomechart.totals.amount",
+                        "incomechart.totals.income",
+                        "incomechart.totals.stock",
+                        "incomechart.totals.stock[]",
+                        "incomechart.totals.stock[].amount",
+                        "incomechart.totals.stock[].id",
+                        "incomechart.totals.stock[].income"
+                    ],
+                    "notes": [],
+                    "can_use_generic_endpoint": true,
+                    "requires_direct_endpoint_only": false
                 },
                 {
                     "name": "lookup",
@@ -929,6 +987,104 @@
                         "employees[].status.until",
                         "employees[].value",
                         "employees[].wage"
+                    ]
+                },
+                {
+                    "path": "/company/incomechart",
+                    "method": "get",
+                    "operation_id": "getMyCompanyIncomeChart",
+                    "description": "Requires limited access key. <br>Only available to the company director.<br>Returns the income of the last month by default, or the full history of the company with the 'full' category.<br>The totals cover the returned days.",
+                    "stability": "Unstable",
+                    "selection_hint": "incomechart",
+                    "standalone_only": false,
+                    "parameters": [
+                        {
+                            "name": "cat",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "$ref": "#/components/schemas/CompanyIncomeChartCategoryEnum"
+                            }
+                        },
+                        {
+                            "name": "comment",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "key",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "sort",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "DESC",
+                                "enum": [
+                                    "DESC",
+                                    "ASC"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "timestamp",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "integer",
+                                        "format": "int32"
+                                    },
+                                    {
+                                        "type": "string"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "response_content_types": [
+                        "application/json"
+                    ],
+                    "response_schema_refs": [
+                        "#/components/schemas/CompanyIncomeChart",
+                        "#/components/schemas/CompanyIncomeChartDay",
+                        "#/components/schemas/CompanyIncomeChartResponse",
+                        "#/components/schemas/CompanyIncomeChartStock",
+                        "#/components/schemas/CompanyIncomeChartTotals",
+                        "#/components/schemas/CompanyStockId"
+                    ],
+                    "response_top_level_fields": [
+                        "incomechart"
+                    ],
+                    "response_field_paths": [
+                        "incomechart",
+                        "incomechart.chart",
+                        "incomechart.chart[]",
+                        "incomechart.chart[].income",
+                        "incomechart.chart[].stock",
+                        "incomechart.chart[].stock[]",
+                        "incomechart.chart[].stock[].amount",
+                        "incomechart.chart[].stock[].id",
+                        "incomechart.chart[].stock[].income",
+                        "incomechart.chart[].timestamp",
+                        "incomechart.totals",
+                        "incomechart.totals.amount",
+                        "incomechart.totals.income",
+                        "incomechart.totals.stock",
+                        "incomechart.totals.stock[]",
+                        "incomechart.totals.stock[].amount",
+                        "incomechart.totals.stock[].id",
+                        "incomechart.totals.stock[].income"
                     ]
                 },
                 {
@@ -2991,6 +3147,7 @@
                         "crime.rewards.items[].uids[]",
                         "crime.rewards.money",
                         "crime.rewards.payout",
+                        "crime.rewards.payout.amount",
                         "crime.rewards.payout.paid_at",
                         "crime.rewards.payout.paid_by",
                         "crime.rewards.payout.percentage",
@@ -3017,6 +3174,7 @@
                         "crime.slots[].user.item_outcome.outcome",
                         "crime.slots[].user.item_outcome.owned_by",
                         "crime.slots[].user.joined_at",
+                        "crime.slots[].user.name",
                         "crime.slots[].user.outcome",
                         "crime.slots[].user.outcome_duration",
                         "crime.slots[].user.progress",
@@ -3132,6 +3290,7 @@
                         "crimes[].rewards.items[].uids[]",
                         "crimes[].rewards.money",
                         "crimes[].rewards.payout",
+                        "crimes[].rewards.payout.amount",
                         "crimes[].rewards.payout.paid_at",
                         "crimes[].rewards.payout.paid_by",
                         "crimes[].rewards.payout.percentage",
@@ -3158,6 +3317,7 @@
                         "crimes[].slots[].user.item_outcome.outcome",
                         "crimes[].slots[].user.item_outcome.owned_by",
                         "crimes[].slots[].user.joined_at",
+                        "crimes[].slots[].user.name",
                         "crimes[].slots[].user.outcome",
                         "crimes[].slots[].user.outcome_duration",
                         "crimes[].slots[].user.progress",
@@ -3534,6 +3694,7 @@
                         "from",
                         "key",
                         "limit",
+                        "nanostamp",
                         "sort",
                         "striptags",
                         "timestamp",
@@ -3541,10 +3702,10 @@
                     ],
                     "required_path_parameters": [],
                     "response_schema_refs": [
+                        "#/components/schemas/FactionNewsResponse",
                         "#/components/schemas/News",
-                        "#/components/schemas/NewsResponse",
                         "#/components/schemas/RequestLinks",
-                        "#/components/schemas/RequestMetadataWithLinks"
+                        "#/components/schemas/RequestMetadataWithLinksAndNanostamp"
                     ],
                     "response_top_level_fields": [
                         "_metadata",
@@ -3555,6 +3716,7 @@
                         "_metadata.links",
                         "_metadata.links.next",
                         "_metadata.links.prev",
+                        "_metadata.nanostamp",
                         "news",
                         "news[]",
                         "news[].id",
@@ -6369,6 +6531,7 @@
                         "crimes[].rewards.items[].uids[]",
                         "crimes[].rewards.money",
                         "crimes[].rewards.payout",
+                        "crimes[].rewards.payout.amount",
                         "crimes[].rewards.payout.paid_at",
                         "crimes[].rewards.payout.paid_by",
                         "crimes[].rewards.payout.percentage",
@@ -6395,6 +6558,7 @@
                         "crimes[].slots[].user.item_outcome.outcome",
                         "crimes[].slots[].user.item_outcome.owned_by",
                         "crimes[].slots[].user.joined_at",
+                        "crimes[].slots[].user.name",
                         "crimes[].slots[].user.outcome",
                         "crimes[].slots[].user.outcome_duration",
                         "crimes[].slots[].user.progress",
@@ -6888,7 +7052,7 @@
                     "path": "/faction/news",
                     "method": "get",
                     "operation_id": "getMyFactionNews",
-                    "description": "Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.",
+                    "description": "Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.<br><br>Pagination: `from` and `to` work at one-second resolution, so to page without gaps or repeats use the `nanostamp` cursor (returned as `_metadata.nanostamp`, sent without `to`); the `prev` link does this automatically when sorting descending.",
                     "stability": "Stable",
                     "selection_hint": "news",
                     "standalone_only": false,
@@ -6936,6 +7100,14 @@
                                 "default": 100,
                                 "maximum": 100,
                                 "minimum": 1
+                            }
+                        },
+                        {
+                            "name": "nanostamp",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
                             }
                         },
                         {
@@ -6994,10 +7166,10 @@
                         "application/json"
                     ],
                     "response_schema_refs": [
+                        "#/components/schemas/FactionNewsResponse",
                         "#/components/schemas/News",
-                        "#/components/schemas/NewsResponse",
                         "#/components/schemas/RequestLinks",
-                        "#/components/schemas/RequestMetadataWithLinks"
+                        "#/components/schemas/RequestMetadataWithLinksAndNanostamp"
                     ],
                     "response_top_level_fields": [
                         "_metadata",
@@ -7008,6 +7180,7 @@
                         "_metadata.links",
                         "_metadata.links.next",
                         "_metadata.links.prev",
+                        "_metadata.nanostamp",
                         "news",
                         "news[]",
                         "news[].id",
@@ -9661,6 +9834,7 @@
                         "crime.rewards.items[].uids[]",
                         "crime.rewards.money",
                         "crime.rewards.payout",
+                        "crime.rewards.payout.amount",
                         "crime.rewards.payout.paid_at",
                         "crime.rewards.payout.paid_by",
                         "crime.rewards.payout.percentage",
@@ -9687,6 +9861,7 @@
                         "crime.slots[].user.item_outcome.outcome",
                         "crime.slots[].user.item_outcome.owned_by",
                         "crime.slots[].user.joined_at",
+                        "crime.slots[].user.name",
                         "crime.slots[].user.outcome",
                         "crime.slots[].user.outcome_duration",
                         "crime.slots[].user.progress",
@@ -16516,7 +16691,7 @@
                     "path": "/racing/races",
                     "method": "get",
                     "operation_id": "getRacingRaces",
-                    "description": "Requires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.",
+                    "description": "Requires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>Official races are only listed once they have started. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.",
                     "stability": "Stable",
                     "selection_hint": "races",
                     "standalone_only": false,
@@ -16969,7 +17144,7 @@
             "selection_schema": "TornSelectionName",
             "selection_schema_ref": "#/components/schemas/TornSelectionName",
             "selections_accept_unknown_strings": true,
-            "selection_count": 44,
+            "selection_count": 45,
             "generic_supports_legacy": true,
             "generic_parameters": [
                 {
@@ -16986,6 +17161,9 @@
                             },
                             {
                                 "$ref": "#/components/schemas/TornItemCategory"
+                            },
+                            {
+                                "$ref": "#/components/schemas/TornStockChartCategoryEnum"
                             }
                         ]
                     }
@@ -17173,6 +17351,9 @@
                             },
                             {
                                 "$ref": "#/components/schemas/TornItemCategory"
+                            },
+                            {
+                                "$ref": "#/components/schemas/TornStockChartCategoryEnum"
                             }
                         ]
                     }
@@ -18216,6 +18397,48 @@
                     "requires_direct_endpoint_only": false
                 },
                 {
+                    "name": "itembonuses",
+                    "in_selection_enum": true,
+                    "standalone_only": false,
+                    "fallback_to_v1": false,
+                    "unavailable_in_v2": false,
+                    "endpoints": [
+                        "/torn/itembonuses",
+                        "/torn/{ids}/itembonuses"
+                    ],
+                    "query_parameters": [
+                        "comment",
+                        "key",
+                        "timestamp"
+                    ],
+                    "required_path_parameters": [
+                        "ids"
+                    ],
+                    "response_schema_refs": [
+                        "#/components/schemas/ItemBonusId",
+                        "#/components/schemas/ItemId",
+                        "#/components/schemas/TornItemBonus",
+                        "#/components/schemas/TornItemBonusTypeEnum",
+                        "#/components/schemas/TornItemBonusesResponse"
+                    ],
+                    "response_top_level_fields": [
+                        "itembonuses"
+                    ],
+                    "response_field_paths": [
+                        "itembonuses",
+                        "itembonuses[]",
+                        "itembonuses[].description",
+                        "itembonuses[].id",
+                        "itembonuses[].items",
+                        "itembonuses[].items[]",
+                        "itembonuses[].name",
+                        "itembonuses[].type"
+                    ],
+                    "notes": [],
+                    "can_use_generic_endpoint": true,
+                    "requires_direct_endpoint_only": false
+                },
+                {
                     "name": "itemdetails",
                     "in_selection_enum": true,
                     "standalone_only": false,
@@ -19167,6 +19390,7 @@
                         "/torn/{stockId}/stocks"
                     ],
                     "query_parameters": [
+                        "cat",
                         "comment",
                         "key",
                         "timestamp"
@@ -20911,6 +21135,72 @@
                     ]
                 },
                 {
+                    "path": "/torn/itembonuses",
+                    "method": "get",
+                    "operation_id": "getTornItemBonuses",
+                    "description": "Requires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.",
+                    "stability": "Unstable",
+                    "selection_hint": "itembonuses",
+                    "standalone_only": false,
+                    "parameters": [
+                        {
+                            "name": "comment",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "key",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "timestamp",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "integer",
+                                        "format": "int32"
+                                    },
+                                    {
+                                        "type": "string"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "response_content_types": [
+                        "application/json"
+                    ],
+                    "response_schema_refs": [
+                        "#/components/schemas/ItemBonusId",
+                        "#/components/schemas/ItemId",
+                        "#/components/schemas/TornItemBonus",
+                        "#/components/schemas/TornItemBonusTypeEnum",
+                        "#/components/schemas/TornItemBonusesResponse"
+                    ],
+                    "response_top_level_fields": [
+                        "itembonuses"
+                    ],
+                    "response_field_paths": [
+                        "itembonuses",
+                        "itembonuses[]",
+                        "itembonuses[].description",
+                        "itembonuses[].id",
+                        "itembonuses[].items",
+                        "itembonuses[].items[]",
+                        "itembonuses[].name",
+                        "itembonuses[].type"
+                    ]
+                },
+                {
                     "path": "/torn/itemmods",
                     "method": "get",
                     "operation_id": "getTornItemMods",
@@ -22530,6 +22820,83 @@
                     ]
                 },
                 {
+                    "path": "/torn/{ids}/itembonuses",
+                    "method": "get",
+                    "operation_id": "getTornItemBonusesSpecific",
+                    "description": "Requires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.",
+                    "stability": "Unstable",
+                    "selection_hint": "itembonuses",
+                    "standalone_only": false,
+                    "parameters": [
+                        {
+                            "name": "ids",
+                            "in": "path",
+                            "required": true,
+                            "schema": {
+                                "type": "array",
+                                "items": {
+                                    "$ref": "#/components/schemas/ItemBonusId"
+                                }
+                            }
+                        },
+                        {
+                            "name": "comment",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "key",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "timestamp",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "integer",
+                                        "format": "int32"
+                                    },
+                                    {
+                                        "type": "string"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "response_content_types": [
+                        "application/json"
+                    ],
+                    "response_schema_refs": [
+                        "#/components/schemas/ItemBonusId",
+                        "#/components/schemas/ItemId",
+                        "#/components/schemas/TornItemBonus",
+                        "#/components/schemas/TornItemBonusTypeEnum",
+                        "#/components/schemas/TornItemBonusesResponse"
+                    ],
+                    "response_top_level_fields": [
+                        "itembonuses"
+                    ],
+                    "response_field_paths": [
+                        "itembonuses",
+                        "itembonuses[]",
+                        "itembonuses[].description",
+                        "itembonuses[].id",
+                        "itembonuses[].items",
+                        "itembonuses[].items[]",
+                        "itembonuses[].name",
+                        "itembonuses[].type"
+                    ]
+                },
+                {
                     "path": "/torn/{ids}/itemdetails",
                     "method": "get",
                     "operation_id": "getTornItemDetails",
@@ -23211,7 +23578,7 @@
                     "path": "/torn/{stockId}/stocks",
                     "method": "get",
                     "operation_id": "getSpecificTornStock",
-                    "description": "Requires public access key. <br>",
+                    "description": "Requires public access key. <br>The 'cat' parameter selects the period of 'chart.history', which is the last hour by default.",
                     "stability": "Stable",
                     "selection_hint": "stocks",
                     "standalone_only": false,
@@ -23222,6 +23589,14 @@
                             "required": true,
                             "schema": {
                                 "$ref": "#/components/schemas/StockId"
+                            }
+                        },
+                        {
+                            "name": "cat",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "$ref": "#/components/schemas/TornStockChartCategoryEnum"
                             }
                         },
                         {
@@ -23453,7 +23828,7 @@
             "selection_schema": "UserSelectionName",
             "selection_schema_ref": "#/components/schemas/UserSelectionName",
             "selections_accept_unknown_strings": true,
-            "selection_count": 76,
+            "selection_count": 79,
             "generic_supports_legacy": true,
             "generic_parameters": [
                 {
@@ -23467,6 +23842,9 @@
                             },
                             {
                                 "$ref": "#/components/schemas/UserListEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/UserPlayerListsCategoryEnum"
                             },
                             {
                                 "$ref": "#/components/schemas/PersonalStatsCategoryEnum"
@@ -23658,6 +24036,9 @@
                             },
                             {
                                 "$ref": "#/components/schemas/UserListEnum"
+                            },
+                            {
+                                "$ref": "#/components/schemas/UserPlayerListsCategoryEnum"
                             },
                             {
                                 "$ref": "#/components/schemas/PersonalStatsCategoryEnum"
@@ -24304,6 +24685,45 @@
                         "bazaar.items[].uids[]",
                         "bazaar.items[].uids[].price",
                         "bazaar.items[].uids[].uid"
+                    ],
+                    "notes": [],
+                    "can_use_generic_endpoint": true,
+                    "requires_direct_endpoint_only": false
+                },
+                {
+                    "name": "bloodtype",
+                    "in_selection_enum": true,
+                    "standalone_only": false,
+                    "fallback_to_v1": false,
+                    "unavailable_in_v2": false,
+                    "endpoints": [
+                        "/user/bloodtype"
+                    ],
+                    "query_parameters": [
+                        "comment",
+                        "key",
+                        "timestamp"
+                    ],
+                    "required_path_parameters": [],
+                    "response_schema_refs": [
+                        "#/components/schemas/ItemId",
+                        "#/components/schemas/UserBloodType",
+                        "#/components/schemas/UserBloodTypeBag",
+                        "#/components/schemas/UserBloodTypeResponse"
+                    ],
+                    "response_top_level_fields": [
+                        "bloodtype"
+                    ],
+                    "response_field_paths": [
+                        "bloodtype",
+                        "bloodtype.bag",
+                        "bloodtype.bag.id",
+                        "bloodtype.bag.name",
+                        "bloodtype.compatible_bags",
+                        "bloodtype.compatible_bags[]",
+                        "bloodtype.compatible_bags[].id",
+                        "bloodtype.compatible_bags[].name",
+                        "bloodtype.type"
                     ],
                     "notes": [],
                     "can_use_generic_endpoint": true,
@@ -26521,6 +26941,7 @@
                         "organizedCrime.rewards.items[].uids[]",
                         "organizedCrime.rewards.money",
                         "organizedCrime.rewards.payout",
+                        "organizedCrime.rewards.payout.amount",
                         "organizedCrime.rewards.payout.paid_at",
                         "organizedCrime.rewards.payout.paid_by",
                         "organizedCrime.rewards.payout.percentage",
@@ -26547,6 +26968,7 @@
                         "organizedCrime.slots[].user.item_outcome.outcome",
                         "organizedCrime.slots[].user.item_outcome.owned_by",
                         "organizedCrime.slots[].user.joined_at",
+                        "organizedCrime.slots[].user.name",
                         "organizedCrime.slots[].user.outcome",
                         "organizedCrime.slots[].user.outcome_duration",
                         "organizedCrime.slots[].user.progress",
@@ -26617,6 +27039,7 @@
                         "organizedcrimes[].rewards.items[].uids[]",
                         "organizedcrimes[].rewards.money",
                         "organizedcrimes[].rewards.payout",
+                        "organizedcrimes[].rewards.payout.amount",
                         "organizedcrimes[].rewards.payout.paid_at",
                         "organizedcrimes[].rewards.payout.paid_by",
                         "organizedcrimes[].rewards.payout.percentage",
@@ -26643,6 +27066,7 @@
                         "organizedcrimes[].slots[].user.item_outcome.outcome",
                         "organizedcrimes[].slots[].user.item_outcome.owned_by",
                         "organizedcrimes[].slots[].user.joined_at",
+                        "organizedcrimes[].slots[].user.name",
                         "organizedcrimes[].slots[].user.outcome",
                         "organizedcrimes[].slots[].user.outcome_duration",
                         "organizedcrimes[].slots[].user.progress",
@@ -27049,6 +27473,71 @@
                     "requires_direct_endpoint_only": false
                 },
                 {
+                    "name": "playerlists",
+                    "in_selection_enum": true,
+                    "standalone_only": false,
+                    "fallback_to_v1": false,
+                    "unavailable_in_v2": false,
+                    "endpoints": [
+                        "/user/playerlists"
+                    ],
+                    "query_parameters": [
+                        "cat",
+                        "comment",
+                        "key",
+                        "limit",
+                        "offset",
+                        "sort",
+                        "striptags",
+                        "timestamp"
+                    ],
+                    "required_path_parameters": [],
+                    "response_schema_refs": [
+                        "#/components/schemas/FactionId",
+                        "#/components/schemas/RequestLinks",
+                        "#/components/schemas/RequestMetadataWithLinks",
+                        "#/components/schemas/UserId",
+                        "#/components/schemas/UserLastAction",
+                        "#/components/schemas/UserLastActionStatusEnum",
+                        "#/components/schemas/UserPlaneImageTypeEnum",
+                        "#/components/schemas/UserPlayerList",
+                        "#/components/schemas/UserPlayerListsResponse",
+                        "#/components/schemas/UserStatus",
+                        "#/components/schemas/UserStatusStateEnum"
+                    ],
+                    "response_top_level_fields": [
+                        "_metadata",
+                        "playerlists"
+                    ],
+                    "response_field_paths": [
+                        "_metadata",
+                        "_metadata.links",
+                        "_metadata.links.next",
+                        "_metadata.links.prev",
+                        "playerlists",
+                        "playerlists[]",
+                        "playerlists[].description",
+                        "playerlists[].faction_id",
+                        "playerlists[].id",
+                        "playerlists[].last_action",
+                        "playerlists[].last_action.relative",
+                        "playerlists[].last_action.status",
+                        "playerlists[].last_action.timestamp",
+                        "playerlists[].level",
+                        "playerlists[].name",
+                        "playerlists[].status",
+                        "playerlists[].status.color",
+                        "playerlists[].status.description",
+                        "playerlists[].status.details",
+                        "playerlists[].status.plane_image_type",
+                        "playerlists[].status.state",
+                        "playerlists[].status.until"
+                    ],
+                    "notes": [],
+                    "can_use_generic_endpoint": true,
+                    "requires_direct_endpoint_only": false
+                },
+                {
                     "name": "profile",
                     "in_selection_enum": true,
                     "standalone_only": false,
@@ -27414,6 +27903,68 @@
                         "racingrecords[].track",
                         "racingrecords[].track.id",
                         "racingrecords[].track.name"
+                    ],
+                    "notes": [],
+                    "can_use_generic_endpoint": true,
+                    "requires_direct_endpoint_only": false
+                },
+                {
+                    "name": "referrals",
+                    "in_selection_enum": true,
+                    "standalone_only": false,
+                    "fallback_to_v1": false,
+                    "unavailable_in_v2": false,
+                    "endpoints": [
+                        "/user/referrals"
+                    ],
+                    "query_parameters": [
+                        "comment",
+                        "key",
+                        "limit",
+                        "offset",
+                        "striptags",
+                        "timestamp"
+                    ],
+                    "required_path_parameters": [],
+                    "response_schema_refs": [
+                        "#/components/schemas/RequestLinks",
+                        "#/components/schemas/RequestMetadataWithLinksAndTotal",
+                        "#/components/schemas/UserId",
+                        "#/components/schemas/UserLastAction",
+                        "#/components/schemas/UserLastActionStatusEnum",
+                        "#/components/schemas/UserPlaneImageTypeEnum",
+                        "#/components/schemas/UserReferral",
+                        "#/components/schemas/UserReferralsResponse",
+                        "#/components/schemas/UserStatus",
+                        "#/components/schemas/UserStatusStateEnum"
+                    ],
+                    "response_top_level_fields": [
+                        "_metadata",
+                        "referrals"
+                    ],
+                    "response_field_paths": [
+                        "_metadata",
+                        "_metadata.links",
+                        "_metadata.links.next",
+                        "_metadata.links.prev",
+                        "_metadata.total",
+                        "referrals",
+                        "referrals[]",
+                        "referrals[].id",
+                        "referrals[].last_action",
+                        "referrals[].last_action.relative",
+                        "referrals[].last_action.status",
+                        "referrals[].last_action.timestamp",
+                        "referrals[].level",
+                        "referrals[].name",
+                        "referrals[].signed_up",
+                        "referrals[].status",
+                        "referrals[].status.color",
+                        "referrals[].status.description",
+                        "referrals[].status.details",
+                        "referrals[].status.plane_image_type",
+                        "referrals[].status.state",
+                        "referrals[].status.until"
                     ],
                     "notes": [],
                     "can_use_generic_endpoint": true,
@@ -29179,6 +29730,72 @@
                         "bazaar.items[].uids[]",
                         "bazaar.items[].uids[].price",
                         "bazaar.items[].uids[].uid"
+                    ]
+                },
+                {
+                    "path": "/user/bloodtype",
+                    "method": "get",
+                    "operation_id": "getMyBloodType",
+                    "description": "Requires minimal access key. <br>",
+                    "stability": "Unstable",
+                    "selection_hint": "bloodtype",
+                    "standalone_only": false,
+                    "parameters": [
+                        {
+                            "name": "comment",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "key",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "timestamp",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "integer",
+                                        "format": "int32"
+                                    },
+                                    {
+                                        "type": "string"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "response_content_types": [
+                        "application/json"
+                    ],
+                    "response_schema_refs": [
+                        "#/components/schemas/ItemId",
+                        "#/components/schemas/UserBloodType",
+                        "#/components/schemas/UserBloodTypeBag",
+                        "#/components/schemas/UserBloodTypeResponse"
+                    ],
+                    "response_top_level_fields": [
+                        "bloodtype"
+                    ],
+                    "response_field_paths": [
+                        "bloodtype",
+                        "bloodtype.bag",
+                        "bloodtype.bag.id",
+                        "bloodtype.bag.name",
+                        "bloodtype.compatible_bags",
+                        "bloodtype.compatible_bags[]",
+                        "bloodtype.compatible_bags[].id",
+                        "bloodtype.compatible_bags[].name",
+                        "bloodtype.type"
                     ]
                 },
                 {
@@ -31542,7 +32159,7 @@
                     "path": "/user/list",
                     "method": "get",
                     "operation_id": "getMyContactsList",
-                    "description": "Requires limited access key. <br>",
+                    "description": "This selection is replaced by 'user' -> 'playerlists' and will be removed on 1st of June 2027.<br>Requires limited access key. <br>",
                     "stability": "Stable",
                     "selection_hint": "list",
                     "standalone_only": false,
@@ -32682,6 +33299,7 @@
                         "organizedCrime.rewards.items[].uids[]",
                         "organizedCrime.rewards.money",
                         "organizedCrime.rewards.payout",
+                        "organizedCrime.rewards.payout.amount",
                         "organizedCrime.rewards.payout.paid_at",
                         "organizedCrime.rewards.payout.paid_by",
                         "organizedCrime.rewards.payout.percentage",
@@ -32708,6 +33326,7 @@
                         "organizedCrime.slots[].user.item_outcome.outcome",
                         "organizedCrime.slots[].user.item_outcome.owned_by",
                         "organizedCrime.slots[].user.joined_at",
+                        "organizedCrime.slots[].user.name",
                         "organizedCrime.slots[].user.outcome",
                         "organizedCrime.slots[].user.outcome_duration",
                         "organizedCrime.slots[].user.progress",
@@ -32805,6 +33424,7 @@
                         "organizedcrimes[].rewards.items[].uids[]",
                         "organizedcrimes[].rewards.money",
                         "organizedcrimes[].rewards.payout",
+                        "organizedcrimes[].rewards.payout.amount",
                         "organizedcrimes[].rewards.payout.paid_at",
                         "organizedcrimes[].rewards.payout.paid_by",
                         "organizedcrimes[].rewards.payout.percentage",
@@ -32831,6 +33451,7 @@
                         "organizedcrimes[].slots[].user.item_outcome.outcome",
                         "organizedcrimes[].slots[].user.item_outcome.owned_by",
                         "organizedcrimes[].slots[].user.joined_at",
+                        "organizedcrimes[].slots[].user.name",
                         "organizedcrimes[].slots[].user.outcome",
                         "organizedcrimes[].slots[].user.outcome_duration",
                         "organizedcrimes[].slots[].user.progress",
@@ -33292,6 +33913,149 @@
                         "personalstats[].name",
                         "personalstats[].timestamp",
                         "personalstats[].value"
+                    ]
+                },
+                {
+                    "path": "/user/playerlists",
+                    "method": "get",
+                    "operation_id": "getMyPlayerLists",
+                    "description": "Requires limited access key. <br>The 'ignored' category returns the players you ignore, 'ignoredby' the players who ignore you.<br>The 'description' field is only populated for full access keys and custom keys with sensitive data enabled.",
+                    "stability": "Unstable",
+                    "selection_hint": "playerlists",
+                    "standalone_only": false,
+                    "parameters": [
+                        {
+                            "name": "cat",
+                            "in": "query",
+                            "required": true,
+                            "schema": {
+                                "$ref": "#/components/schemas/UserPlayerListsCategoryEnum"
+                            }
+                        },
+                        {
+                            "name": "comment",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "key",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "limit",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "integer",
+                                "format": "int32",
+                                "default": 50,
+                                "maximum": 50,
+                                "minimum": 1
+                            }
+                        },
+                        {
+                            "name": "offset",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "integer",
+                                "format": "int32",
+                                "minimum": 0
+                            }
+                        },
+                        {
+                            "name": "sort",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "ASC",
+                                "enum": [
+                                    "DESC",
+                                    "ASC"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "striptags",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "true",
+                                "enum": [
+                                    "true",
+                                    "false"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "timestamp",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "integer",
+                                        "format": "int32"
+                                    },
+                                    {
+                                        "type": "string"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "response_content_types": [
+                        "application/json"
+                    ],
+                    "response_schema_refs": [
+                        "#/components/schemas/FactionId",
+                        "#/components/schemas/RequestLinks",
+                        "#/components/schemas/RequestMetadataWithLinks",
+                        "#/components/schemas/UserId",
+                        "#/components/schemas/UserLastAction",
+                        "#/components/schemas/UserLastActionStatusEnum",
+                        "#/components/schemas/UserPlaneImageTypeEnum",
+                        "#/components/schemas/UserPlayerList",
+                        "#/components/schemas/UserPlayerListsResponse",
+                        "#/components/schemas/UserStatus",
+                        "#/components/schemas/UserStatusStateEnum"
+                    ],
+                    "response_top_level_fields": [
+                        "_metadata",
+                        "playerlists"
+                    ],
+                    "response_field_paths": [
+                        "_metadata",
+                        "_metadata.links",
+                        "_metadata.links.next",
+                        "_metadata.links.prev",
+                        "playerlists",
+                        "playerlists[]",
+                        "playerlists[].description",
+                        "playerlists[].faction_id",
+                        "playerlists[].id",
+                        "playerlists[].last_action",
+                        "playerlists[].last_action.relative",
+                        "playerlists[].last_action.status",
+                        "playerlists[].last_action.timestamp",
+                        "playerlists[].level",
+                        "playerlists[].name",
+                        "playerlists[].status",
+                        "playerlists[].status.color",
+                        "playerlists[].status.description",
+                        "playerlists[].status.details",
+                        "playerlists[].status.plane_image_type",
+                        "playerlists[].status.state",
+                        "playerlists[].status.until"
                     ]
                 },
                 {
@@ -33878,6 +34642,128 @@
                         "racingrecords[].track",
                         "racingrecords[].track.id",
                         "racingrecords[].track.name"
+                    ]
+                },
+                {
+                    "path": "/user/referrals",
+                    "method": "get",
+                    "operation_id": "getMyReferrals",
+                    "description": "Requires minimal access key. <br>Sorted by level, highest first.",
+                    "stability": "Unstable",
+                    "selection_hint": "referrals",
+                    "standalone_only": false,
+                    "parameters": [
+                        {
+                            "name": "comment",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "key",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string"
+                            }
+                        },
+                        {
+                            "name": "limit",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "integer",
+                                "format": "int32",
+                                "default": 100,
+                                "maximum": 100,
+                                "minimum": 1
+                            }
+                        },
+                        {
+                            "name": "offset",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "integer",
+                                "format": "int32",
+                                "default": 0,
+                                "minimum": 0
+                            }
+                        },
+                        {
+                            "name": "striptags",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "type": "string",
+                                "default": "true",
+                                "enum": [
+                                    "true",
+                                    "false"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "timestamp",
+                            "in": "query",
+                            "required": false,
+                            "schema": {
+                                "oneOf": [
+                                    {
+                                        "type": "integer",
+                                        "format": "int32"
+                                    },
+                                    {
+                                        "type": "string"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "response_content_types": [
+                        "application/json"
+                    ],
+                    "response_schema_refs": [
+                        "#/components/schemas/RequestLinks",
+                        "#/components/schemas/RequestMetadataWithLinksAndTotal",
+                        "#/components/schemas/UserId",
+                        "#/components/schemas/UserLastAction",
+                        "#/components/schemas/UserLastActionStatusEnum",
+                        "#/components/schemas/UserPlaneImageTypeEnum",
+                        "#/components/schemas/UserReferral",
+                        "#/components/schemas/UserReferralsResponse",
+                        "#/components/schemas/UserStatus",
+                        "#/components/schemas/UserStatusStateEnum"
+                    ],
+                    "response_top_level_fields": [
+                        "_metadata",
+                        "referrals"
+                    ],
+                    "response_field_paths": [
+                        "_metadata",
+                        "_metadata.links",
+                        "_metadata.links.next",
+                        "_metadata.links.prev",
+                        "_metadata.total",
+                        "referrals",
+                        "referrals[]",
+                        "referrals[].id",
+                        "referrals[].last_action",
+                        "referrals[].last_action.relative",
+                        "referrals[].last_action.status",
+                        "referrals[].last_action.timestamp",
+                        "referrals[].level",
+                        "referrals[].name",
+                        "referrals[].signed_up",
+                        "referrals[].status",
+                        "referrals[].status.color",
+                        "referrals[].status.description",
+                        "referrals[].status.details",
+                        "referrals[].status.plane_image_type",
+                        "referrals[].status.state",
+                        "referrals[].status.until"
                     ]
                 },
                 {
@@ -34525,6 +35411,8 @@
                                                 "notInJail",
                                                 "inFederalJail",
                                                 "notInFederalJail",
+                                                "isOkay",
+                                                "notIsOkay",
                                                 "male",
                                                 "female",
                                                 "enby",

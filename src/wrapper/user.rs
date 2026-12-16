@@ -2,6 +2,9 @@
 
 use crate::client::{DataRequestOptions, TornClient};
 use crate::models::generated::RawSelectionBundle;
+use crate::models::generated::openapi::UserBloodTypeResponse;
+use crate::models::generated::openapi::UserPlayerListsResponse;
+use crate::models::generated::openapi::UserReferralsResponse;
 use crate::models::generated::openapi::{
     AttacksFullResponse, AttacksResponse, ReportsResponse, RevivesFullResponse, RevivesResponse,
     TimestampResponse, UserAmmoResponse, UserBarsResponse, UserBasicResponse,
@@ -226,6 +229,9 @@ impl<T: HttpTransport> UserApi<'_, T> {
         "job",
         "jobpoints",
         "jobranks",
+        "referrals",
+        "playerlists",
+        "bloodtype",
         "list",
         "log",
         "lookup",
@@ -615,6 +621,45 @@ impl<T: HttpTransport> UserApi<'_, T> {
             self.client,
             "user",
             vec!["jobranks".to_string()],
+            options.into_data_request_options(),
+        )
+        .await
+    }
+
+    /// Typed helper for `user.bloodtype` (Minimal key). `bloodtype` is null until the user has withdrawn blood.
+    pub async fn bloodtype(&self, options: UserOptions) -> Result<UserBloodTypeResponse, SdkError> {
+        validate_options_for_selection("bloodtype", &options)?;
+        execute_typed(
+            self.client,
+            "user",
+            vec!["bloodtype".to_string()],
+            options.into_data_request_options(),
+        )
+        .await
+    }
+
+    /// Typed helper for `user.playerlists` (Limited key). Set `cat` to `friends`, `enemies`, `targets`, `ignored` or `ignoredby`.
+    pub async fn playerlists(
+        &self,
+        options: UserOptions,
+    ) -> Result<UserPlayerListsResponse, SdkError> {
+        validate_options_for_selection("playerlists", &options)?;
+        execute_typed(
+            self.client,
+            "user",
+            vec!["playerlists".to_string()],
+            options.into_data_request_options(),
+        )
+        .await
+    }
+
+    /// Typed helper for `user.referrals` (Minimal key), sorted by level, highest first.
+    pub async fn referrals(&self, options: UserOptions) -> Result<UserReferralsResponse, SdkError> {
+        validate_options_for_selection("referrals", &options)?;
+        execute_typed(
+            self.client,
+            "user",
+            vec!["referrals".to_string()],
             options.into_data_request_options(),
         )
         .await
@@ -1255,6 +1300,8 @@ impl<T: HttpTransport> UserApi<'_, T> {
     }
 
     /// Typed helper for `user.list`.
+    ///
+    /// Torn replaced this selection with `user.playerlists` and removes it on June 1, 2027.
     pub async fn list(&self, options: UserOptions) -> Result<UserListResponse, SdkError> {
         validate_options_for_selection("list", &options)?;
         execute_typed(
@@ -1389,6 +1436,9 @@ impl<T: HttpTransport> UserApi<'_, T> {
         log_raw => "log",
         jobpoints_raw => "jobpoints",
         jobranks_raw => "jobranks",
+        referrals_raw => "referrals",
+        playerlists_raw => "playerlists",
+        bloodtype_raw => "bloodtype",
         merits_raw => "merits",
         messages_raw => "messages",
         lookup_raw => "lookup",

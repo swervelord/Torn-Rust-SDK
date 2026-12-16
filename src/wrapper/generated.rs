@@ -53,6 +53,17 @@ pub struct GetMyCompanyEmployeesParams {
     pub comment: Option<String>,
 }
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct GetMyCompanyIncomeChartParams {
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "cat")]
+    pub cat: Option<CompanyIncomeChartCategoryEnum>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sort")]
+    pub sort: Option<GetMyCompanyIncomeChartSortParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
+    pub timestamp: Option<GetMyCompanyIncomeChartTimestampParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
+    pub comment: Option<String>,
+}
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct GetCompanyLookupParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
     pub timestamp: Option<GetCompanyLookupTimestampParameter>,
@@ -463,6 +474,8 @@ pub struct GetMyFactionNewsParams {
     pub cat: FactionNewsCategory,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
     pub timestamp: Option<GetMyFactionNewsTimestampParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "nanostamp")]
+    pub nanostamp: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
     pub comment: Option<String>,
 }
@@ -476,6 +489,7 @@ impl GetMyFactionNewsParams {
             r#from: None,
             cat,
             timestamp: None,
+            nanostamp: None,
             comment: None,
         }
     }
@@ -1982,6 +1996,13 @@ pub struct GetTornItemAmmoParams {
     pub comment: Option<String>,
 }
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct GetTornItemBonusesParams {
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
+    pub timestamp: Option<GetTornItemBonusesTimestampParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
+    pub comment: Option<String>,
+}
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct GetTornItemModsParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
     pub timestamp: Option<GetTornItemModsTimestampParameter>,
@@ -2161,6 +2182,24 @@ impl GetTornHonorsSpecificParams {
     }
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GetTornItemBonusesSpecificParams {
+    #[serde(rename = "ids")]
+    pub ids: Vec<ItemBonusId>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
+    pub timestamp: Option<GetTornItemBonusesSpecificTimestampParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
+    pub comment: Option<String>,
+}
+impl GetTornItemBonusesSpecificParams {
+    pub fn new(ids: Vec<ItemBonusId>) -> Self {
+        Self {
+            ids,
+            timestamp: None,
+            comment: None,
+        }
+    }
+}
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GetTornItemDetailsParams {
     #[serde(rename = "ids")]
     pub ids: Vec<ItemUid>,
@@ -2299,6 +2338,8 @@ impl GetTornCityShopSpecificParams {
 pub struct GetSpecificTornStockParams {
     #[serde(rename = "stockId")]
     pub stock_id: StockId,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "cat")]
+    pub cat: Option<TornStockChartCategoryEnum>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
     pub timestamp: Option<GetSpecificTornStockTimestampParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
@@ -2308,6 +2349,7 @@ impl GetSpecificTornStockParams {
     pub fn new(stock_id: StockId) -> Self {
         Self {
             stock_id,
+            cat: None,
             timestamp: None,
             comment: None,
         }
@@ -2463,6 +2505,13 @@ pub struct GetMyBazaarParams {
     pub sort: Option<GetMyBazaarSortParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
     pub timestamp: Option<GetMyBazaarTimestampParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
+    pub comment: Option<String>,
+}
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct GetMyBloodTypeParams {
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
+    pub timestamp: Option<GetMyBloodTypeTimestampParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
     pub comment: Option<String>,
 }
@@ -2889,6 +2938,36 @@ pub struct GetMyPersonalStatsParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
     pub comment: Option<String>,
 }
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GetMyPlayerListsParams {
+    #[serde(rename = "cat")]
+    pub cat: UserPlayerListsCategoryEnum,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "striptags")]
+    pub striptags: Option<GetMyPlayerListsStriptagsParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
+    pub limit: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "offset")]
+    pub offset: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "sort")]
+    pub sort: Option<GetMyPlayerListsSortParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
+    pub timestamp: Option<GetMyPlayerListsTimestampParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
+    pub comment: Option<String>,
+}
+impl GetMyPlayerListsParams {
+    pub fn new(cat: UserPlayerListsCategoryEnum) -> Self {
+        Self {
+            cat,
+            striptags: None,
+            limit: None,
+            offset: None,
+            sort: None,
+            timestamp: None,
+            comment: None,
+        }
+    }
+}
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct GetMyProfileParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "striptags")]
@@ -2939,6 +3018,19 @@ pub struct GetMyRacesParams {
 pub struct GetMyRacingRecordsParams {
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
     pub timestamp: Option<GetMyRacingRecordsTimestampParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
+    pub comment: Option<String>,
+}
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct GetMyReferralsParams {
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "striptags")]
+    pub striptags: Option<GetMyReferralsStriptagsParameter>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "limit")]
+    pub limit: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "offset")]
+    pub offset: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none", rename = "timestamp")]
+    pub timestamp: Option<GetMyReferralsTimestampParameter>,
     #[serde(default, skip_serializing_if = "Option::is_none", rename = "comment")]
     pub comment: Option<String>,
 }
@@ -3547,6 +3639,15 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
         let plan = request_plan("/company/employees", &[], &params)?;
         execute_json(self.client, plan, options).await
     }
+    #[doc = "Get your company's income chart (`GET /company/incomechart`).\n\nRequires limited access key. <br>Only available to the company director.<br>Returns the income of the last month by default, or the full history of the company with the 'full' category.<br>The totals cover the returned days.\n\nUpstream stability: Unstable."]
+    pub async fn get_my_company_income_chart(
+        &self,
+        params: GetMyCompanyIncomeChartParams,
+        options: ExecutionOptions,
+    ) -> Result<CompanyIncomeChartResponse, SdkError> {
+        let plan = request_plan("/company/incomechart", &[], &params)?;
+        execute_json(self.client, plan, options).await
+    }
     #[doc = " (`GET /company/lookup`).\n\nRequires public access key. <br>\n\nUpstream stability: Stable."]
     pub async fn get_company_lookup(
         &self,
@@ -4003,21 +4104,21 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
         let plan = request_plan("/faction/members", &[], &params)?;
         execute_json(self.client, plan, options).await
     }
-    #[doc = "Get your faction's news details (`GET /faction/news`).\n\nRequires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.\n\nUpstream stability: Stable."]
+    #[doc = "Get your faction's news details (`GET /faction/news`).\n\nRequires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.<br><br>Pagination: `from` and `to` work at one-second resolution, so to page without gaps or repeats use the `nanostamp` cursor (returned as `_metadata.nanostamp`, sent without `to`); the `prev` link does this automatically when sorting descending.\n\nUpstream stability: Stable."]
     pub async fn get_my_faction_news(
         &self,
         params: GetMyFactionNewsParams,
         options: ExecutionOptions,
-    ) -> Result<NewsResponse, SdkError> {
+    ) -> Result<FactionNewsResponse, SdkError> {
         let plan = request_plan("/faction/news", &[], &params)?;
         execute_json(self.client, plan, options).await
     }
-    #[doc = "Pager over `GET /faction/news` following `_metadata.links`; each page decodes into [`NewsResponse`]."]
+    #[doc = "Pager over `GET /faction/news` following `_metadata.links`; each page decodes into [`FactionNewsResponse`]."]
     pub fn get_my_faction_news_pages(
         &self,
         params: GetMyFactionNewsParams,
         options: PageOptions,
-    ) -> Result<TypedPaginator<'a, T, NewsResponse>, SdkError> {
+    ) -> Result<TypedPaginator<'a, T, FactionNewsResponse>, SdkError> {
         let plan = request_plan("/faction/news", &[], &params)?;
         Ok(self
             .client
@@ -5354,7 +5455,7 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
         let plan = request_plan("/racing/lookup", &[], &params)?;
         execute_json(self.client, plan, options).await
     }
-    #[doc = "Get races (`GET /racing/races`).\n\nRequires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.\n\nUpstream stability: Stable."]
+    #[doc = "Get races (`GET /racing/races`).\n\nRequires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>Official races are only listed once they have started. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.\n\nUpstream stability: Stable."]
     pub async fn get_racing_races(
         &self,
         params: GetRacingRacesParams,
@@ -5702,6 +5803,15 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
         let plan = request_plan("/torn/itemammo", &[], &params)?;
         execute_json(self.client, plan, options).await
     }
+    #[doc = "Get information about weapon and armor bonuses (`GET /torn/itembonuses`).\n\nRequires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.\n\nUpstream stability: Unstable."]
+    pub async fn get_torn_item_bonuses(
+        &self,
+        params: GetTornItemBonusesParams,
+        options: ExecutionOptions,
+    ) -> Result<TornItemBonusesResponse, SdkError> {
+        let plan = request_plan("/torn/itembonuses", &[], &params)?;
+        execute_json(self.client, plan, options).await
+    }
     #[doc = "Get information about weapon upgrades (`GET /torn/itemmods`).\n\nRequires public key.\n\nUpstream stability: Stable."]
     pub async fn get_torn_item_mods(
         &self,
@@ -5915,6 +6025,15 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
         let plan = request_plan("/torn/{ids}/honors", &["ids"], &params)?;
         execute_json(self.client, plan, options).await
     }
+    #[doc = "Get information about specific weapon and armor bonuses (`GET /torn/{ids}/itembonuses`).\n\nRequires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.\n\nUpstream stability: Unstable."]
+    pub async fn get_torn_item_bonuses_specific(
+        &self,
+        params: GetTornItemBonusesSpecificParams,
+        options: ExecutionOptions,
+    ) -> Result<TornItemBonusesResponse, SdkError> {
+        let plan = request_plan("/torn/{ids}/itembonuses", &["ids"], &params)?;
+        execute_json(self.client, plan, options).await
+    }
     #[doc = "Get details for specific item(s) (`GET /torn/{ids}/itemdetails`).\n\nRequires public key.\n\nUpstream stability: Stable."]
     pub async fn get_torn_item_details(
         &self,
@@ -6007,7 +6126,7 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
         let plan = request_plan("/torn/{shopId}/cityshops", &["shopId"], &params)?;
         execute_json(self.client, plan, options).await
     }
-    #[doc = "Get specific stock with chart history (`GET /torn/{stockId}/stocks`).\n\nRequires public access key. <br>\n\nUpstream stability: Stable."]
+    #[doc = "Get specific stock with chart history (`GET /torn/{stockId}/stocks`).\n\nRequires public access key. <br>The 'cat' parameter selects the period of 'chart.history', which is the last hour by default.\n\nUpstream stability: Stable."]
     pub async fn get_specific_torn_stock(
         &self,
         params: GetSpecificTornStockParams,
@@ -6214,6 +6333,15 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
             .client
             .paginate_request(first_request(plan)?, options)
             .typed_items::<UserBazaarItem>())
+    }
+    #[doc = "Get your blood type and compatible blood bags (`GET /user/bloodtype`).\n\nRequires minimal access key. <br>\n\nUpstream stability: Unstable."]
+    pub async fn get_my_blood_type(
+        &self,
+        params: GetMyBloodTypeParams,
+        options: ExecutionOptions,
+    ) -> Result<UserBloodTypeResponse, SdkError> {
+        let plan = request_plan("/user/bloodtype", &[], &params)?;
+        execute_json(self.client, plan, options).await
     }
     #[doc = "Get bounties placed on you (`GET /user/bounties`).\n\n<b>Globally cached selection (5 minutes).</b><br><br>Requires public access key. <br>\n\nUpstream stability: Stable."]
     pub async fn get_my_bounties(
@@ -6621,7 +6749,7 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
         let plan = request_plan("/user/jobranks", &[], &params)?;
         execute_json(self.client, plan, options).await
     }
-    #[doc = "Get your friends, enemies or targets list (`GET /user/list`).\n\nRequires limited access key. <br>\n\nUpstream stability: Stable."]
+    #[doc = "Get your friends, enemies or targets list (`GET /user/list`).\n\nThis selection is replaced by 'user' -> 'playerlists' and will be removed on 1st of June 2027.<br>Requires limited access key. <br>\n\nUpstream stability: Stable."]
     pub async fn get_my_contacts_list(
         &self,
         params: GetMyContactsListParams,
@@ -6837,6 +6965,39 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
         let plan = request_plan("/user/personalstats", &[], &params)?;
         execute_json(self.client, plan, options).await
     }
+    #[doc = "Get your friends, enemies, targets or ignore lists (`GET /user/playerlists`).\n\nRequires limited access key. <br>The 'ignored' category returns the players you ignore, 'ignoredby' the players who ignore you.<br>The 'description' field is only populated for full access keys and custom keys with sensitive data enabled.\n\nUpstream stability: Unstable."]
+    pub async fn get_my_player_lists(
+        &self,
+        params: GetMyPlayerListsParams,
+        options: ExecutionOptions,
+    ) -> Result<UserPlayerListsResponse, SdkError> {
+        let plan = request_plan("/user/playerlists", &[], &params)?;
+        execute_json(self.client, plan, options).await
+    }
+    #[doc = "Pager over `GET /user/playerlists` following `_metadata.links`; each page decodes into [`UserPlayerListsResponse`]."]
+    pub fn get_my_player_lists_pages(
+        &self,
+        params: GetMyPlayerListsParams,
+        options: PageOptions,
+    ) -> Result<TypedPaginator<'a, T, UserPlayerListsResponse>, SdkError> {
+        let plan = request_plan("/user/playerlists", &[], &params)?;
+        Ok(self
+            .client
+            .paginate_request(first_request(plan)?, options)
+            .typed())
+    }
+    #[doc = "Typed item stream over `GET /user/playerlists` pages: yields every [`UserPlayerList`] of the spec-known list, honoring `PageOptions::limit`/`max_pages`."]
+    pub fn get_my_player_lists_items(
+        &self,
+        params: GetMyPlayerListsParams,
+        options: PageOptions,
+    ) -> Result<impl Stream<Item = Result<UserPlayerList, ClientError>> + 'a, SdkError> {
+        let plan = request_plan("/user/playerlists", &[], &params)?;
+        Ok(self
+            .client
+            .paginate_request(first_request(plan)?, options)
+            .typed_items::<UserPlayerList>())
+    }
     #[doc = "Get your own profile (`GET /user/profile`).\n\nRequires public access key.\n\nUpstream stability: Stable."]
     pub async fn get_my_profile(
         &self,
@@ -6932,6 +7093,39 @@ impl<'a, T: HttpTransport> OpenApi<'a, T> {
     ) -> Result<UserRacingRecordsResponse, SdkError> {
         let plan = request_plan("/user/racingrecords", &[], &params)?;
         execute_json(self.client, plan, options).await
+    }
+    #[doc = "Get the players you referred (`GET /user/referrals`).\n\nRequires minimal access key. <br>Sorted by level, highest first.\n\nUpstream stability: Unstable."]
+    pub async fn get_my_referrals(
+        &self,
+        params: GetMyReferralsParams,
+        options: ExecutionOptions,
+    ) -> Result<UserReferralsResponse, SdkError> {
+        let plan = request_plan("/user/referrals", &[], &params)?;
+        execute_json(self.client, plan, options).await
+    }
+    #[doc = "Pager over `GET /user/referrals` following `_metadata.links`; each page decodes into [`UserReferralsResponse`]."]
+    pub fn get_my_referrals_pages(
+        &self,
+        params: GetMyReferralsParams,
+        options: PageOptions,
+    ) -> Result<TypedPaginator<'a, T, UserReferralsResponse>, SdkError> {
+        let plan = request_plan("/user/referrals", &[], &params)?;
+        Ok(self
+            .client
+            .paginate_request(first_request(plan)?, options)
+            .typed())
+    }
+    #[doc = "Typed item stream over `GET /user/referrals` pages: yields every [`UserReferral`] of the spec-known list, honoring `PageOptions::limit`/`max_pages`."]
+    pub fn get_my_referrals_items(
+        &self,
+        params: GetMyReferralsParams,
+        options: PageOptions,
+    ) -> Result<impl Stream<Item = Result<UserReferral, ClientError>> + 'a, SdkError> {
+        let plan = request_plan("/user/referrals", &[], &params)?;
+        Ok(self
+            .client
+            .paginate_request(first_request(plan)?, options)
+            .typed_items::<UserReferral>())
     }
     #[doc = "Get your refills information (`GET /user/refills`).\n\nRequires minimal access key. <br>\n\nUpstream stability: Stable."]
     pub async fn get_my_refills(
@@ -7472,6 +7666,7 @@ pub fn decode_operation_response(
         "getCompanyGeneric" => decode_as::<GetCompanyGenericResponse>(json, mode),
         "getMyCompanyApplications" => decode_as::<CompanyApplicationsResponse>(json, mode),
         "getMyCompanyEmployees" => decode_as::<CompanyEmployeesResponse>(json, mode),
+        "getMyCompanyIncomeChart" => decode_as::<CompanyIncomeChartResponse>(json, mode),
         "getCompanyLookup" => decode_as::<CompanyLookupResponse>(json, mode),
         "getMyCompanyNews" => decode_as::<NewsResponse>(json, mode),
         "getMyCompanyProfile" => decode_as::<CompanyProfileResponseMixed>(json, mode),
@@ -7499,7 +7694,7 @@ pub fn decode_operation_response(
         "getMyFactionInventory" => decode_as::<FactionInventoryResponse>(json, mode),
         "getFactionLookup" => decode_as::<FactionLookupResponse>(json, mode),
         "getMyFactionMembers" => decode_as::<FactionMembersResponse>(json, mode),
-        "getMyFactionNews" => decode_as::<NewsResponse>(json, mode),
+        "getMyFactionNews" => decode_as::<FactionNewsResponse>(json, mode),
         "getMyFactionPositions" => decode_as::<FactionPositionsResponse>(json, mode),
         "getFactionRackets" => decode_as::<FactionRacketsResponse>(json, mode),
         "getMyFactionRaidsHistory" => decode_as::<FactionRaidsResponse>(json, mode),
@@ -7598,6 +7793,7 @@ pub fn decode_operation_response(
         "getTornHoF" => decode_as::<TornHofResponse>(json, mode),
         "getTornHonors" => decode_as::<TornHonorsResponse>(json, mode),
         "getTornItemAmmo" => decode_as::<TornItemAmmoResponse>(json, mode),
+        "getTornItemBonuses" => decode_as::<TornItemBonusesResponse>(json, mode),
         "getTornItemMods" => decode_as::<TornItemModsResponse>(json, mode),
         "getTornItems" => decode_as::<TornItemsResponse>(json, mode),
         "getTornLogCategories" => decode_as::<TornLogCategoriesResponse>(json, mode),
@@ -7619,6 +7815,7 @@ pub fn decode_operation_response(
         "getTornTimestamp" => decode_as::<TimestampResponse>(json, mode),
         "getTornSubcrimes" => decode_as::<TornSubcrimesResponse>(json, mode),
         "getTornHonorsSpecific" => decode_as::<TornHonorsResponse>(json, mode),
+        "getTornItemBonusesSpecific" => decode_as::<TornItemBonusesResponse>(json, mode),
         "getTornItemDetails" => decode_as::<TornItemDetailsResponse>(json, mode),
         "getTornItemsSpecific" => decode_as::<TornItemsResponse>(json, mode),
         "getTornItemStats" => decode_as::<TornItemStatsResponse>(json, mode),
@@ -7637,6 +7834,7 @@ pub fn decode_operation_response(
         "getMyBasicInformation" => decode_as::<UserBasicResponse>(json, mode),
         "getMyBattlestats" => decode_as::<UserBattleStatsResponse>(json, mode),
         "getMyBazaar" => decode_as::<UserBazaarResponse>(json, mode),
+        "getMyBloodType" => decode_as::<UserBloodTypeResponse>(json, mode),
         "getMyBounties" => decode_as::<UserBountiesResponse>(json, mode),
         "getMyCalendarTime" => decode_as::<UserCalendarResponse>(json, mode),
         "getMyCasinoStreak" => decode_as::<UserCasinoResponse>(json, mode),
@@ -7684,11 +7882,13 @@ pub fn decode_operation_response(
         "getMyAvailableOrganizedCrimes" => decode_as::<UserOrganizedCrimesResponse>(json, mode),
         "getMyPerks" => decode_as::<UserPerksResponse>(json, mode),
         "getMyPersonalStats" => decode_as::<UserPersonalStatsResponse>(json, mode),
+        "getMyPlayerLists" => decode_as::<UserPlayerListsResponse>(json, mode),
         "getMyProfile" => decode_as::<UserProfileResponse>(json, mode),
         "getMyProperties" => decode_as::<UserPropertiesResponse>(json, mode),
         "getMyProperty" => decode_as::<UserPropertyResponse>(json, mode),
         "getMyRaces" => decode_as::<UserRacesResponse>(json, mode),
         "getMyRacingRecords" => decode_as::<UserRacingRecordsResponse>(json, mode),
+        "getMyReferrals" => decode_as::<UserReferralsResponse>(json, mode),
         "getMyRefills" => decode_as::<UserRefillsResponse>(json, mode),
         "getMyReports" => decode_as::<ReportsResponse>(json, mode),
         "getMyRevives" => decode_as::<RevivesResponse>(json, mode),

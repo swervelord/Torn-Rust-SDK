@@ -2,9 +2,9 @@
 use crate::access::{AccessLevel, OperationInfo};
 
 /// Pinned Torn OpenAPI version.
-pub const SPEC_VERSION: &str = "6.24.1";
+pub const SPEC_VERSION: &str = "6.28.0";
 /// SHA-256 of the pinned canonical OpenAPI document.
-pub const SPEC_SHA256: &str = "201DBDA2EAD16B1007DF5DEDA4297DD7ED007CD91FB4E02C9C9F138B032487D3";
+pub const SPEC_SHA256: &str = "4D1CD772715303779D68D345034B8D1C423D62AF5C85A7098747EEA748A6F393";
 
 /// Every pinned operation, sorted by path.
 pub const OPERATIONS: &[OperationInfo] = &[
@@ -34,6 +34,15 @@ pub const OPERATIONS: &[OperationInfo] = &[
         list_field: None,
         upstream_cache_ttl_secs: None,
         stability: "Stable",
+    },
+    OperationInfo {
+        operation_id: "getMyCompanyIncomeChart",
+        path: "/company/incomechart",
+        access: AccessLevel::Limited,
+        paginated: false,
+        list_field: None,
+        upstream_cache_ttl_secs: None,
+        stability: "Unstable",
     },
     OperationInfo {
         operation_id: "getCompanyLookup",
@@ -1152,6 +1161,15 @@ pub const OPERATIONS: &[OperationInfo] = &[
         stability: "Stable",
     },
     OperationInfo {
+        operation_id: "getTornItemBonuses",
+        path: "/torn/itembonuses",
+        access: AccessLevel::Public,
+        paginated: false,
+        list_field: None,
+        upstream_cache_ttl_secs: None,
+        stability: "Unstable",
+    },
+    OperationInfo {
         operation_id: "getTornItemMods",
         path: "/torn/itemmods",
         access: AccessLevel::Public,
@@ -1341,6 +1359,15 @@ pub const OPERATIONS: &[OperationInfo] = &[
         stability: "Stable",
     },
     OperationInfo {
+        operation_id: "getTornItemBonusesSpecific",
+        path: "/torn/{ids}/itembonuses",
+        access: AccessLevel::Public,
+        paginated: false,
+        list_field: None,
+        upstream_cache_ttl_secs: None,
+        stability: "Unstable",
+    },
+    OperationInfo {
         operation_id: "getTornItemDetails",
         path: "/torn/{ids}/itemdetails",
         access: AccessLevel::Public,
@@ -1499,6 +1526,15 @@ pub const OPERATIONS: &[OperationInfo] = &[
         access: AccessLevel::Limited,
         paginated: true,
         list_field: Some("bazaar.items"),
+        upstream_cache_ttl_secs: None,
+        stability: "Unstable",
+    },
+    OperationInfo {
+        operation_id: "getMyBloodType",
+        path: "/user/bloodtype",
+        access: AccessLevel::Minimal,
+        paginated: false,
+        list_field: None,
         upstream_cache_ttl_secs: None,
         stability: "Unstable",
     },
@@ -1908,6 +1944,15 @@ pub const OPERATIONS: &[OperationInfo] = &[
         stability: "Stable",
     },
     OperationInfo {
+        operation_id: "getMyPlayerLists",
+        path: "/user/playerlists",
+        access: AccessLevel::Limited,
+        paginated: true,
+        list_field: Some("playerlists"),
+        upstream_cache_ttl_secs: None,
+        stability: "Unstable",
+    },
+    OperationInfo {
         operation_id: "getMyProfile",
         path: "/user/profile",
         access: AccessLevel::Public,
@@ -1951,6 +1996,15 @@ pub const OPERATIONS: &[OperationInfo] = &[
         list_field: None,
         upstream_cache_ttl_secs: None,
         stability: "Stable",
+    },
+    OperationInfo {
+        operation_id: "getMyReferrals",
+        path: "/user/referrals",
+        access: AccessLevel::Minimal,
+        paginated: true,
+        list_field: Some("referrals"),
+        upstream_cache_ttl_secs: None,
+        stability: "Unstable",
     },
     OperationInfo {
         operation_id: "getMyRefills",

@@ -3,13 +3,13 @@
 Typed, async Rust client for the [Torn](https://www.torn.com) API: every v2 endpoint as a typed
 method, with key pooling, rate limiting, retries, batching and pagination handled for you.
 
-Supports Torn API v2 **6.24.1** (v1 is used only for the few selections v2 does not serve).
+Supports Torn API v2 **6.28.0** (v1 is used only for the few selections v2 does not serve).
 Requires Rust 1.85 or newer.
 
 ## Install
 
 ```sh
-cargo add torn-sdk --git https://github.com/swervelord/Torn-Rust-SDK --tag v1.1.0
+cargo add torn-sdk --git https://github.com/swervelord/Torn-Rust-SDK --tag v1.2.0
 cargo add tokio --features macros,rt-multi-thread
 ```
 
@@ -17,7 +17,7 @@ Or in `Cargo.toml`:
 
 ```toml
 [dependencies]
-torn-sdk = { git = "https://github.com/swervelord/Torn-Rust-SDK", tag = "v1.1.0" }
+torn-sdk = { git = "https://github.com/swervelord/Torn-Rust-SDK", tag = "v1.2.0" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -83,7 +83,7 @@ There are two typed layers; both return the models generated from the Torn OpenA
 
 - Resource helpers: `sdk.user()`, `faction()`, `market()`, `torn()`, `company()`, `forum()`,
   `key()`, `property()`, `racing()`, with one method per selection and an options builder.
-- `sdk.openapi()`: every v2 operation (250 of them), named after the spec's operation id
+- `sdk.openapi()`: every v2 operation (256 of them), named after the spec's operation id
   (`getFactionMembers` becomes `get_faction_members`), with a generated parameter struct.
 
 ```rust,no_run

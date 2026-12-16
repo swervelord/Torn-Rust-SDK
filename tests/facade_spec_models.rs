@@ -43,7 +43,15 @@ fn spec() -> &'static Spec {
             if entry["change"] == "type" {
                 let schema = entry["schema"].as_str().unwrap();
                 let property = entry["property"].as_str().unwrap();
-                schemas[schema]["properties"][property] = entry["schema_override"].clone();
+                // `within` is a path of inline properties; an array descends into its items.
+                let mut node = &mut schemas[schema];
+                for step in entry["within"].as_str().unwrap_or("").split_terminator('.') {
+                    node = &mut node["properties"][step];
+                    if node["type"] == "array" {
+                        node = &mut node["items"];
+                    }
+                }
+                node["properties"][property] = entry["schema_override"].clone();
             }
         }
         Spec { schemas }
@@ -175,6 +183,7 @@ async fn every_schema_backed_helper_returns_the_spec_model() {
         "company.lookup" => "CompanyLookupResponse", |s| s.company().lookup(CompanyOptions::default());
         "company.news" => "NewsResponse", |s| s.company().news(CompanyOptions::default());
         "company.search" => "CompaniesSearchResponse", |s| s.company().search(CompanyOptions::default());
+        "company.incomechart" => "CompanyIncomeChartResponse", |s| s.company().incomechart(CompanyOptions::default());
         "company.stock" => "CompanyStockResponse", |s| s.company().stock(CompanyOptions::default());
         "company.timestamp" => "TimestampResponse", |s| s.company().timestamp(CompanyOptions::default());
         "company.profile (compat, own)" => "CompanyProfileResponseMixed", |s| s.company().profile(CompanyOptions::default());
@@ -200,7 +209,7 @@ async fn every_schema_backed_helper_returns_the_spec_model() {
         "faction.inventory" => "FactionInventoryResponse", |s| s.faction().inventory(FactionOptions::default().with_base(BaseOptions::default().with_cat("Melee")));
         "faction.lookup" => "FactionLookupResponse", |s| s.faction().lookup(FactionOptions::default());
         "faction.members" => "FactionMembersResponse", |s| s.faction().members(FactionOptions::default());
-        "faction.news" => "NewsResponse", |s| s.faction().news(FactionOptions::default().with_base(BaseOptions::default().with_cat("main")));
+        "faction.news" => "FactionNewsResponse", |s| s.faction().news(FactionOptions::default().with_base(BaseOptions::default().with_cat("main")));
         "faction.ochistory" => "FactionOcHistoryResponse", |s| s.faction().ochistory(FactionOptions::default().with_crime_id("1"));
         "faction.positions" => "FactionPositionsResponse", |s| s.faction().positions(FactionOptions::default());
         "faction.rackets" => "FactionRacketsResponse", |s| s.faction().rackets(FactionOptions::default());
@@ -279,6 +288,7 @@ async fn every_schema_backed_helper_returns_the_spec_model() {
         "torn.halloween" => "TornHalloweenResponse", |s| s.torn().halloween(TornOptions::default());
         "torn.headlines" => "TornHeadlinesResponse", |s| s.torn().headlines(TornOptions::default());
         "torn.hof" => "TornHofResponse", |s| s.torn().hof(TornOptions::default().with_base(BaseOptions::default().with_cat("level")));
+        "torn.itembonuses" => "TornItemBonusesResponse", |s| s.torn().itembonuses(TornOptions::default());
         "torn.honors" => "TornHonorsResponse", |s| s.torn().honors(TornOptions::default());
         "torn.itemammo" => "TornItemAmmoResponse", |s| s.torn().itemammo(TornOptions::default());
         "torn.itemdetails" => "TornItemDetailsResponse", |s| s.torn().itemdetails(TornOptions::default().with_ids("1"));
@@ -344,6 +354,9 @@ async fn every_schema_backed_helper_returns_the_spec_model() {
         "user.itemmods" => "UserItemModsResponse", |s| s.user().itemmods(UserOptions::default());
         "user.job" => "UserJobResponse", |s| s.user().job(UserOptions::default());
         "user.jobpoints" => "UserJobPointsResponse", |s| s.user().jobpoints(UserOptions::default());
+        "user.bloodtype" => "UserBloodTypeResponse", |s| s.user().bloodtype(UserOptions::default());
+        "user.playerlists" => "UserPlayerListsResponse", |s| s.user().playerlists(UserOptions::default().with_base(BaseOptions::default().with_cat("friends")));
+        "user.referrals" => "UserReferralsResponse", |s| s.user().referrals(UserOptions::default());
         "user.jobranks" => "UserJobRanksResponse", |s| s.user().jobranks(UserOptions::default());
         "user.list" => "UserListResponse", |s| s.user().list(UserOptions::default().with_base(BaseOptions::default().with_cat("Friends")));
         "user.log" => "UserLogsResponse", |s| s.user().log(UserOptions::default());

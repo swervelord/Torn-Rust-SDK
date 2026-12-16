@@ -17,14 +17,27 @@ pub const SPEC_OVERRIDES: &[(&str, &str, &str)] = &[
     ("TornItemStats", "name", "type"),
     ("KeyLogResponse", "is_cached", "optional"),
     ("KeyLogResponse", "parameters", "optional"),
+    ("KeyLogResponse", "value", "type"),
     ("FactionCrimeRewardItem", "uids", "optional"),
     ("TornCityStatsResponse", "mails_friends", "optional"),
     ("TornCityStatsResponse", "mails_coworkers", "optional"),
     ("TornCityStatsResponse", "mails_spouses", "optional"),
+    ("FactionCrimeRewardPayout", "amount", "optional"),
+    ("FactionCrimeUser", "name", "optional"),
 ];
 
 fn spec_override_faction_crime_reward_item_uids<T: Default>() -> T {
     crate::models::support::note_relaxed_field("FactionCrimeRewardItem.uids");
+    T::default()
+}
+
+fn spec_override_faction_crime_reward_payout_amount<T: Default>() -> T {
+    crate::models::support::note_relaxed_field("FactionCrimeRewardPayout.amount");
+    T::default()
+}
+
+fn spec_override_faction_crime_user_name<T: Default>() -> T {
+    crate::models::support::note_relaxed_field("FactionCrimeUser.name");
     T::default()
 }
 
@@ -948,6 +961,57 @@ pub struct CompanyIncome {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct CompanyIncomeChart {
+    #[serde(rename = "chart")]
+    pub chart: Vec<CompanyIncomeChartDay>,
+    #[serde(rename = "totals")]
+    pub totals: CompanyIncomeChartTotals,
+}
+
+crate::open_str_enum! {
+    CompanyIncomeChartCategoryEnum {
+        Month => "month",
+        Full => "full",
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct CompanyIncomeChartDay {
+    #[serde(rename = "timestamp")]
+    pub timestamp: i64,
+    #[serde(rename = "income")]
+    pub income: i64,
+    #[serde(rename = "stock")]
+    pub stock: Vec<CompanyIncomeChartStock>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct CompanyIncomeChartResponse {
+    #[serde(rename = "incomechart")]
+    pub incomechart: CompanyIncomeChart,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct CompanyIncomeChartStock {
+    #[serde(rename = "id")]
+    pub id: CompanyStockId,
+    #[serde(rename = "income")]
+    pub income: i64,
+    #[serde(rename = "amount")]
+    pub amount: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct CompanyIncomeChartTotals {
+    #[serde(rename = "income")]
+    pub income: i64,
+    #[serde(rename = "amount")]
+    pub amount: i64,
+    #[serde(rename = "stock")]
+    pub stock: Vec<CompanyIncomeChartStock>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CompanyLookupResponse {
     #[serde(rename = "selections")]
     pub selections: Vec<CompanySelectionName>,
@@ -1103,6 +1167,7 @@ crate::open_str_enum! {
         Applications => "applications",
         Companies => "companies",
         Employees => "employees",
+        Incomechart => "incomechart",
         News => "news",
         Profile => "profile",
         Stock => "stock",
@@ -2140,6 +2205,12 @@ pub struct FactionCrimeRewardPayout {
     pub r#type: FactionOrganizedCrimePayoutType,
     #[serde(rename = "percentage")]
     pub percentage: f64,
+    #[serde(
+        default = "spec_override_faction_crime_reward_payout_amount",
+        skip_serializing_if = "Option::is_none"
+    )]
+    #[serde(rename = "amount")]
+    pub amount: Option<i64>,
     #[serde(rename = "paid_by")]
     pub paid_by: UserId,
     #[serde(rename = "paid_at")]
@@ -2186,6 +2257,12 @@ crate::open_str_enum! {
 pub struct FactionCrimeUser {
     #[serde(rename = "id")]
     pub id: UserId,
+    #[serde(
+        default = "spec_override_faction_crime_user_name",
+        skip_serializing_if = "Option::is_none"
+    )]
+    #[serde(rename = "name")]
+    pub name: Option<String>,
     #[serde(deserialize_with = "deserialize_required_nullable")]
     #[serde(rename = "outcome")]
     pub outcome: Option<FactionCrimeUserOutcome>,
@@ -2365,6 +2442,14 @@ crate::open_str_enum! {
         DepositFunds => "depositFunds",
         GiveFunds => "giveFunds",
     }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct FactionNewsResponse {
+    #[serde(rename = "news")]
+    pub news: Vec<News>,
+    #[serde(rename = "_metadata")]
+    pub _metadata: RequestMetadataWithLinksAndNanostamp,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -8106,6 +8191,7 @@ crate::open_untagged_union! {
 crate::open_untagged_union! {
     GetCompanyGenericCatParameter {
         Variant1(CompanyNewsCategory),
+        Variant2(CompanyIncomeChartCategoryEnum),
     }
 }
 
@@ -8132,6 +8218,9 @@ pub struct GetCompanyGenericResponse {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "_metadata")]
     pub _metadata: Option<RequestMetadataWithLinks>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "incomechart")]
+    pub incomechart: Option<CompanyIncomeChart>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "stock")]
     pub stock: Option<Vec<CompanyStockItem>>,
@@ -8434,6 +8523,9 @@ crate::open_untagged_union! {
 pub struct GetFactionGenericResponseMetadata {
     #[serde(rename = "links")]
     pub links: RequestLinks,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "nanostamp")]
+    pub nanostamp: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "total")]
     pub total: Option<i64>,
@@ -9331,6 +9423,13 @@ crate::open_untagged_union! {
 }
 
 crate::open_untagged_union! {
+    GetMyBloodTypeTimestampParameter {
+        Variant1(i64),
+        Variant2(String),
+    }
+}
+
+crate::open_untagged_union! {
     GetMyBountiesTimestampParameter {
         Variant1(i64),
         Variant2(String),
@@ -9367,6 +9466,20 @@ crate::open_str_enum! {
 
 crate::open_untagged_union! {
     GetMyCompanyEmployeesTimestampParameter {
+        Variant1(i64),
+        Variant2(String),
+    }
+}
+
+crate::open_str_enum! {
+    GetMyCompanyIncomeChartSortParameter {
+        DESC => "DESC",
+        ASC => "ASC",
+    }
+}
+
+crate::open_untagged_union! {
+    GetMyCompanyIncomeChartTimestampParameter {
         Variant1(i64),
         Variant2(String),
     }
@@ -10174,6 +10287,27 @@ crate::open_untagged_union! {
 }
 
 crate::open_str_enum! {
+    GetMyPlayerListsSortParameter {
+        DESC => "DESC",
+        ASC => "ASC",
+    }
+}
+
+crate::open_str_enum! {
+    GetMyPlayerListsStriptagsParameter {
+        True => "true",
+        False => "false",
+    }
+}
+
+crate::open_untagged_union! {
+    GetMyPlayerListsTimestampParameter {
+        Variant1(i64),
+        Variant2(String),
+    }
+}
+
+crate::open_str_enum! {
     GetMyProfileStriptagsParameter {
         True => "true",
         False => "false",
@@ -10224,6 +10358,20 @@ crate::open_untagged_union! {
 
 crate::open_untagged_union! {
     GetMyRacingRecordsTimestampParameter {
+        Variant1(i64),
+        Variant2(String),
+    }
+}
+
+crate::open_str_enum! {
+    GetMyReferralsStriptagsParameter {
+        True => "true",
+        False => "false",
+    }
+}
+
+crate::open_untagged_union! {
+    GetMyReferralsTimestampParameter {
         Variant1(i64),
         Variant2(String),
     }
@@ -10698,6 +10846,7 @@ crate::open_untagged_union! {
         Variant1(TornFactionHofCategory),
         Variant2(TornHofCategory),
         Variant3(TornItemCategory),
+        Variant4(TornStockChartCategoryEnum),
     }
 }
 
@@ -10808,6 +10957,9 @@ pub struct GetTornGenericResponse {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "itemammo")]
     pub itemammo: Option<Vec<TornItemAmmo>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "itembonuses")]
+    pub itembonuses: Option<Vec<TornItemBonus>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "properties")]
     pub properties: Option<Vec<GetTornGenericResponsePropertiesItem>>,
@@ -11328,6 +11480,20 @@ crate::open_untagged_union! {
 }
 
 crate::open_untagged_union! {
+    GetTornItemBonusesSpecificTimestampParameter {
+        Variant1(i64),
+        Variant2(String),
+    }
+}
+
+crate::open_untagged_union! {
+    GetTornItemBonusesTimestampParameter {
+        Variant1(i64),
+        Variant2(String),
+    }
+}
+
+crate::open_untagged_union! {
     GetTornItemDetailsTimestampParameter {
         Variant1(i64),
         Variant2(String),
@@ -11611,10 +11777,11 @@ crate::open_untagged_union! {
     GetUserGenericCatParameter {
         Variant1(ReportTypeEnum),
         Variant2(UserListEnum),
-        Variant3(PersonalStatsCategoryEnum),
-        Variant4(RacingRaceTypeEnum),
-        Variant5(TornInventoryItemType),
-        Variant6(TradeCategoryEnum),
+        Variant3(UserPlayerListsCategoryEnum),
+        Variant4(PersonalStatsCategoryEnum),
+        Variant5(RacingRaceTypeEnum),
+        Variant6(TornInventoryItemType),
+        Variant7(TradeCategoryEnum),
     }
 }
 
@@ -11744,6 +11911,9 @@ pub struct GetUserGenericResponse {
     #[serde(rename = "list")]
     pub list: Option<Vec<UserList>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "playerlists")]
+    pub playerlists: Option<Vec<UserPlayerList>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "equipment")]
     pub equipment: Option<Vec<UserEquipment>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -11765,6 +11935,9 @@ pub struct GetUserGenericResponse {
     #[serde(rename = "bars")]
     pub bars: Option<UserBars>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "bloodtype")]
+    pub bloodtype: Option<UserBloodType>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "cooldowns")]
     pub cooldowns: Option<GetUserGenericResponseCooldowns>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -11773,6 +11946,9 @@ pub struct GetUserGenericResponse {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "perks")]
     pub perks: Option<GetUserGenericResponsePerks>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(rename = "referrals")]
+    pub referrals: Option<Vec<UserReferral>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[serde(rename = "refills")]
     pub refills: Option<GetUserGenericResponseRefills>,
@@ -12514,6 +12690,8 @@ crate::open_str_enum! {
         NotInJail => "notInJail",
         InFederalJail => "inFederalJail",
         NotInFederalJail => "notInFederalJail",
+        IsOkay => "isOkay",
+        NotIsOkay => "notIsOkay",
         Male => "male",
         Female => "female",
         Enby => "enby",
@@ -12710,6 +12888,8 @@ crate::open_str_enum! {
         Default => "default",
     }
 }
+
+pub type ItemBonusId = i64;
 
 pub type ItemId = i64;
 
@@ -13062,7 +13242,14 @@ pub struct KeyLogResponseLogItemParametersItem {
     #[serde(rename = "name")]
     pub name: KeyLogParameterNameEnum,
     #[serde(rename = "value")]
-    pub value: String,
+    pub value: KeyLogResponseLogItemParametersItemValue,
+}
+
+crate::open_untagged_union! {
+    KeyLogResponseLogItemParametersItemValue {
+        Variant1(String),
+        Variant2(i64),
+    }
 }
 
 crate::open_untagged_union! {
@@ -15925,8 +16112,9 @@ crate::open_untagged_union! {
     SelectionCategoryEnum {
         Variant1(ReportTypeEnum),
         Variant2(UserListEnum),
-        Variant3(PersonalStatsCategoryEnum),
-        Variant4(RacingRaceTypeEnum),
+        Variant3(UserPlayerListsCategoryEnum),
+        Variant4(PersonalStatsCategoryEnum),
+        Variant5(RacingRaceTypeEnum),
     }
 }
 
@@ -17156,6 +17344,33 @@ pub struct TornItemBaseStats {
     pub armor: i64,
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TornItemBonus {
+    #[serde(rename = "id")]
+    pub id: ItemBonusId,
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "description")]
+    pub description: String,
+    #[serde(rename = "type")]
+    pub r#type: TornItemBonusTypeEnum,
+    #[serde(rename = "items")]
+    pub items: Vec<ItemId>,
+}
+
+crate::open_str_enum! {
+    TornItemBonusTypeEnum {
+        Weapon => "Weapon",
+        Armor => "Armor",
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct TornItemBonusesResponse {
+    #[serde(rename = "itembonuses")]
+    pub itembonuses: Vec<TornItemBonus>,
+}
+
 crate::open_str_enum! {
     TornItemCategory {
         All => "All",
@@ -17851,6 +18066,7 @@ crate::open_str_enum! {
         Hof => "hof",
         Honors => "honors",
         Itemammo => "itemammo",
+        Itembonuses => "itembonuses",
         Itemdetails => "itemdetails",
         Itemmods => "itemmods",
         Items => "items",
@@ -17938,6 +18154,17 @@ pub struct TornStockBonus {
     pub requirement: i64,
     #[serde(rename = "description")]
     pub description: String,
+}
+
+crate::open_str_enum! {
+    TornStockChartCategoryEnum {
+        Hour => "hour",
+        Day => "day",
+        Week => "week",
+        Month => "month",
+        Year => "year",
+        Full => "full",
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -18530,6 +18757,44 @@ pub struct UserBazaarResponse {
     pub bazaar: UserBazaar,
     #[serde(rename = "_metadata")]
     pub _metadata: RequestMetadataWithLinks,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct UserBloodType {
+    #[serde(rename = "type")]
+    pub r#type: UserBloodTypeType,
+    #[serde(rename = "bag")]
+    pub bag: UserBloodTypeBag,
+    #[serde(rename = "compatible_bags")]
+    pub compatible_bags: Vec<UserBloodTypeBag>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct UserBloodTypeBag {
+    #[serde(rename = "id")]
+    pub id: ItemId,
+    #[serde(rename = "name")]
+    pub name: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct UserBloodTypeResponse {
+    #[serde(deserialize_with = "deserialize_required_nullable")]
+    #[serde(rename = "bloodtype")]
+    pub bloodtype: Option<UserBloodType>,
+}
+
+crate::open_str_enum! {
+    UserBloodTypeType {
+        APlus => "A+",
+        AMinus => "A-",
+        BPlus => "B+",
+        BMinus => "B-",
+        ABPlus => "AB+",
+        ABMinus => "AB-",
+        OPlus => "O+",
+        OMinus => "O-",
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -22017,6 +22282,44 @@ crate::open_str_enum! {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct UserPlayerList {
+    #[serde(rename = "id")]
+    pub id: UserId,
+    #[serde(deserialize_with = "deserialize_required_nullable")]
+    #[serde(rename = "description")]
+    pub description: Option<String>,
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "level")]
+    pub level: i64,
+    #[serde(deserialize_with = "deserialize_required_nullable")]
+    #[serde(rename = "faction_id")]
+    pub faction_id: Option<FactionId>,
+    #[serde(rename = "last_action")]
+    pub last_action: UserLastAction,
+    #[serde(rename = "status")]
+    pub status: UserStatus,
+}
+
+crate::open_str_enum! {
+    UserPlayerListsCategoryEnum {
+        Friends => "friends",
+        Enemies => "enemies",
+        Targets => "targets",
+        Ignored => "ignored",
+        Ignoredby => "ignoredby",
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct UserPlayerListsResponse {
+    #[serde(rename = "playerlists")]
+    pub playerlists: Vec<UserPlayerList>,
+    #[serde(rename = "_metadata")]
+    pub _metadata: RequestMetadataWithLinks,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct UserProfileResponse {
     #[serde(rename = "profile")]
     pub profile: UserProfileResponseProfile,
@@ -22655,6 +22958,30 @@ crate::open_str_enum! {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct UserReferral {
+    #[serde(rename = "id")]
+    pub id: UserId,
+    #[serde(rename = "name")]
+    pub name: String,
+    #[serde(rename = "level")]
+    pub level: i64,
+    #[serde(rename = "status")]
+    pub status: UserStatus,
+    #[serde(rename = "signed_up")]
+    pub signed_up: i64,
+    #[serde(rename = "last_action")]
+    pub last_action: UserLastAction,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct UserReferralsResponse {
+    #[serde(rename = "referrals")]
+    pub referrals: Vec<UserReferral>,
+    #[serde(rename = "_metadata")]
+    pub _metadata: RequestMetadataWithLinksAndTotal,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct UserRefillsResponse {
     #[serde(rename = "refills")]
     pub refills: UserRefillsResponseRefills,
@@ -22737,6 +23064,7 @@ crate::open_str_enum! {
         Basic => "basic",
         Battlestats => "battlestats",
         Bazaar => "bazaar",
+        Bloodtype => "bloodtype",
         Bounties => "bounties",
         Calendar => "calendar",
         Casino => "casino",
@@ -22782,11 +23110,13 @@ crate::open_str_enum! {
         Organizedcrimes => "organizedcrimes",
         Perks => "perks",
         Personalstats => "personalstats",
+        Playerlists => "playerlists",
         Profile => "profile",
         Properties => "properties",
         Property => "property",
         Races => "races",
         Racingrecords => "racingrecords",
+        Referrals => "referrals",
         Refills => "refills",
         Reports => "reports",
         Revives => "revives",
